@@ -11,8 +11,8 @@
   :root{
     --bg:#eaeef4;--surface:#fff;--surface-2:#f5f8fc;--surface-3:#eef3f9;
     --border:#d6dee9;--border-strong:#b9c5d4;--text:#0f1c2e;--text-muted:#58697e;--text-soft:#8094a8;
-    --primary:#1d4ed8;--primary-strong:#1e3a8a;--primary-soft:#e7eefc;
-    --cbs:#2563eb;--ibs:#0d9488;--danger:#c92a2a;--warning:#9a5b00;--warning-soft:#fbf3e2;
+    --primary:#1a3a5c;--primary-strong:#0a1d37;--primary-soft:#e4ebf3;--on-primary:#fff;
+    --cbs:#2e5f8a;--ibs:#0d9488;--danger:#c92a2a;--warning:#9a5b00;--warning-soft:#fbf3e2;
     --success:#15803d;--success-strong:#166534;--success-soft:#e1f3e7;
     --shadow-sm:0 1px 2px rgba(15,28,46,.06),0 1px 3px rgba(15,28,46,.05);
     --radius:14px;--radius-sm:9px;--maxw:1180px;
@@ -22,8 +22,8 @@
   :root[data-theme="dark"]{
     --bg:#0a111e;--surface:#121c2e;--surface-2:#0e1828;--surface-3:#18253a;
     --border:#243349;--border-strong:#364861;--text:#e7eef7;--text-muted:#97a8be;--text-soft:#6a7d94;
-    --primary:#3b82f6;--primary-strong:#93b4fb;--primary-soft:#16284a;
-    --cbs:#60a5fa;--ibs:#2dd4bf;--success:#4ade80;--success-strong:#22c55e;--success-soft:#14321f;
+    --primary:#4a90cc;--primary-strong:#9fc8ea;--primary-soft:#14304a;--on-primary:#0a111e;
+    --cbs:#7fb5e0;--ibs:#2dd4bf;--success:#4ade80;--success-strong:#22c55e;--success-soft:#14321f;
     --warning:#fbbf24;--warning-soft:#2a2310;--danger:#f87171;
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -33,7 +33,7 @@
 
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:24px}
   .brand{display:flex;align-items:center;gap:14px}
-  .brand .mark{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,var(--cbs),var(--ibs));color:#fff;font-family:var(--font-num);font-weight:700;font-size:15px;letter-spacing:.5px;box-shadow:var(--shadow-sm)}
+  .brand .mark{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,var(--cbs),var(--ibs));color:var(--on-primary);font-family:var(--font-num);font-weight:700;font-size:15px;letter-spacing:.5px;box-shadow:var(--shadow-sm)}
   .brand h1{font-size:1.2rem;font-weight:700;letter-spacing:-.2px}
   .brand p{font-size:.78rem;color:var(--text-muted);margin-top:2px}
   .top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -56,8 +56,8 @@
   .btn{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);color:var(--text-muted);padding:9px 14px;border-radius:999px;cursor:pointer;transition:all .2s;font-size:.82rem;font-weight:600}
   .btn:hover{border-color:var(--primary);color:var(--primary)}
   .btn svg{width:16px;height:16px}
-  .btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
-  .btn-primary:hover{background:var(--primary-strong);color:#fff;border-color:var(--primary-strong)}
+  .btn-primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+  .btn-primary:hover{background:var(--primary-strong);color:var(--on-primary);border-color:var(--primary-strong)}
   .year-pick{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--text-muted)}
   .year-pick select{border:none;background:transparent;color:var(--primary);font-weight:700;font-family:var(--font-body);font-size:.85rem;cursor:pointer;padding:2px 4px;width:auto}
 
@@ -95,7 +95,7 @@
 
   /* Tooltip de embasamento legal */
   .tip{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:15px;height:15px;border-radius:50%;background:var(--surface-3);color:var(--text-soft);font-size:10px;font-weight:700;cursor:help;margin-left:5px;border:1px solid var(--border);font-family:var(--font-body)}
-  .tip:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .tip:hover{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
   .tip::after{content:attr(data-tip);position:absolute;bottom:135%;left:50%;transform:translateX(-50%);background:var(--text);color:var(--surface);padding:9px 11px;border-radius:8px;font-size:.72rem;font-weight:500;white-space:normal;width:240px;line-height:1.45;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.25);text-transform:none;letter-spacing:0;opacity:0;visibility:hidden;transition:opacity .15s}
   .tip:hover::after{opacity:1;visibility:visible}
   .tip.tip-l::after{left:auto;right:0;transform:none}
@@ -277,7 +277,7 @@
   .mista-line .rm{border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--danger);cursor:pointer;height:34px;font-size:1rem;line-height:1}
   .mista-total{font-size:.84rem;font-weight:700;margin:8px 0;color:var(--text)}
   .mini-btn{background:var(--surface-3);border:1px solid var(--border);border-radius:8px;color:var(--primary);font-weight:600;font-size:.76rem;padding:7px 12px;cursor:pointer}
-  .mini-btn:hover{background:var(--primary);color:#fff}
+  .mini-btn:hover{background:var(--primary);color:var(--on-primary)}
   .mista-row{margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed var(--border)}
   .mista-row:last-of-type{border-bottom:none}
   .mista-det{margin-top:4px}
