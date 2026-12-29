@@ -1,80 +1,64 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simulador de Variação Patrimonial</title>
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <script src="script.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variação patrimonial · VR Moraes</title>
+<meta name="theme-color" content="#0a1d37">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
 </head>
 <body>
-    <header>
-        <div class="logo-container">
-            <img src="https://i.ibb.co/QNXyRy4/TIMBRE.png" alt="Logo do Seu Escritório" style="margin: 20px; border-radius: 10px; width: 100%; height: auto; max-width: 850px;">
-        </div>
-        <h1 style="color: black;">SIMULADOR DE VARIAÇÃO PATRIMONIAL</h1>
-    </header>
-
-    <div class="container">
-        <label><b>Nome:</b></label>
-        <input class="input-field" id="nome" type="text" placeholder="Digite seu nome completo">
-        <br>
-        <h2 style="text-align: center">Rendimentos e Origens</h2>
-        <label>Total dos Rendimentos Tributáveis</label>
-        <input class="input-field" id="rendimentosTributaveis" type="text" value="0.00" oninput="formatCurrency(this)">
-
-        <label>Rendimentos Isentos e Não Tributáveis</label>
-        <input class="input-field" id="rendimentosIsentos" type="text" value="0.00" oninput="formatCurrency(this)">
-
-        <label>Rendimentos Sujeitos à Tributação Exclusiva</label>
-        <input class="input-field" id="rendimentosTributacaoExclusiva" type="text" value="0.00" oninput="formatCurrency(this)">
-
-        <h3>Total dos Rendimentos/Origens: <span id="totalRendimentosOrigens" class="result">0.00</span></h3>
-
-        <h2 style="text-align: center">Deduções</h2>
-        <label>Deduções Totais</label>
-        <input class="input-field" id="deducoesTotais" type="text" value="0.00" oninput="formatCurrency(this)">
-        <br>
-
-        <h2 style="text-align: center">Bens e Direitos</h2>
-        <label>Bens e Direitos em 31.12.X1</label>
-        <input class="input-field" id="bensDireitosX1" type="text" value="0.00" oninput="formatCurrency(this)">
-        
-        <label>Bens e Direitos em 31.12.X2</label>
-        <input class="input-field" id="bensDireitosX2" type="text" value="0.00" oninput="formatCurrency(this)">
-        <br>
-
-        <h2 style="text-align: center">Dívidas</h2>
-        <label>Dívidas Existentes em 31.12.X1</label>
-        <input class="input-field" id="dividasX1" type="text" value="0.00" oninput="formatCurrency(this)">
-
-        <label>Dívidas Existentes em 31.12.X2</label>
-        <input class="input-field" id="dividasX2" type="text" value="0.00" oninput="formatCurrency(this)">
-        <br>
-
-        <h2 style="text-align: center">Doações Efetuadas</h2>
-
-        <label>Doações efetuadas </label>
-        <input class="input-field" id="doacoes" type="text" value="0.00" oninput="formatCurrency(this)">
-        
-        <h3>Total das Aplicações: <span id="totalAplicacoes" class="result">0.00</span></h3>
-
-        <h2 style="text-align: center">Rendimentos x Aplicações</h2>
-        <h3 >Resultado: <span id="rendimentosXAplicacoes" class="result">0.00</span></h3>
-        
-        <br>
-        <br>
-
-        <p id="alertaSonegacao" class="negative-result">ATENÇÃO! ACRÉSCIMO PATRIMONIAL A DESCOBERTO! PERIGO DE NOTIFICAÇÃO PELO IMPOSTO DE RENDA.</p>
-
-        <div style="text-align: center;">
-            <button onclick="calcularVariacaoPatrimonial()">Calcular Variação Patrimonial</button>
-            <br>
-            <br>
-            <button onclick="window.location.href='index.html'">Página Principal</button>
-        </div>
-
-    </div>
+<script src="site.js"></script>
+<div class="topo"><div><h1>Variação patrimonial</h1><p>Compara os rendimentos do ano com o aumento de patrimônio declarado no Imposto de Renda.</p></div></div>
+<main class="painel">
+  <div>
+    <section class="bloco">
+      <h2>Contribuinte</h2>
+      <label for="nome">Nome</label>
+      <input class="input-field" id="nome" type="text" autocomplete="off" placeholder="Nome completo">
+    </section>
+    <section class="bloco">
+      <h2>Rendimentos e origens</h2>
+      <label for="rendimentosTributaveis">Rendimentos tributáveis</label>
+      <input class="input-field" id="rendimentosTributaveis" type="text" inputmode="numeric" value="R$ 0,00" oninput="formatCurrency(this)">
+      <label for="rendimentosIsentos">Rendimentos isentos e não tributáveis</label>
+      <input class="input-field" id="rendimentosIsentos" type="text" inputmode="numeric" value="R$ 0,00" oninput="formatCurrency(this)">
+      <label for="rendimentosTributacaoExclusiva">Rendimentos sujeitos à tributação exclusiva</label>
+      <input class="input-field" id="rendimentosTributacaoExclusiva" type="text" inputmode="numeric" value="R$ 0,00" oninput="formatCurrency(this)">
+    </section>
+    <section class="bloco">
+      <h2>Bens e direitos</h2>
+      <div class="par"><div><label for="bensDireitosX1">Em 31/12 do ano anterior</label>
+      <input class="input-field" id="bensDireitosX1" type="text" inputmode="numeric" value="R$ 0,00" oninput="formatCurrency(this)"></div><div><label for="bensDireitosX2">Em 31/12 do ano da declaração</label>
+      <input class="input-field" id="bensDireitosX2" type="text" inputmode="numeric" value="R$ 0,00" oninput="formatCurrency(this)"></div></div>
+      <h2>Dívidas</h2>
+      <div class="par"><div><label for="dividasX1">Em 31/12 do ano anterior</label>
+      <input class="input-field" id="dividasX1" type="text" inputmode="numeric" value="R$ 0,00" oninput="formatCurrency(this)"></div><div><label for="dividasX2">Em 31/12 do ano da declaração</label>
+      <input class="input-field" id="dividasX2" type="text" inputmode="numeric" value="R$ 0,00" oninput="formatCurrency(this)"></div></div>
+      <h2>Deduções e doações</h2>
+      <div class="par"><div><label for="deducoesTotais">Deduções totais</label>
+      <input class="input-field" id="deducoesTotais" type="text" inputmode="numeric" value="R$ 0,00" oninput="formatCurrency(this)"></div><div><label for="doacoes">Doações efetuadas</label>
+      <input class="input-field" id="doacoes" type="text" inputmode="numeric" value="R$ 0,00" oninput="formatCurrency(this)"></div></div>
+      <button type="button" class="calcular" onclick="calcularVariacaoPatrimonial()">Calcular variação</button>
+    </section>
+  </div>
+  <div class="fixo">
+    <section class="bloco destaque">
+      <p>Resultado: rendimentos menos aplicações</p>
+      <span id="rendimentosXAplicacoes" class="grande">R$ 0,00</span>
+      <div class="numeros"><p>Total de rendimentos<span id="totalRendimentosOrigens" class="result">R$ 0,00</span></p><p>Total de aplicações<span id="totalAplicacoes" class="result">R$ 0,00</span></p></div>
+    </section>
+    <section class="bloco">
+      <h2>Como ler o resultado</h2>
+      <p>Resultado positivo ou zero: os rendimentos cobrem o aumento de patrimônio. Resultado negativo: há acréscimo patrimonial a descoberto.</p>
+      <p id="alertaSonegacao" role="alert" style="margin-top:16px">Atenção: acréscimo patrimonial a descoberto. Há risco de notificação pela Receita Federal.</p>
+    </section>
+  </div>
+</main>
 </body>
 </html>
-

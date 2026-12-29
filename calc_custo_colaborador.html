@@ -1,107 +1,71 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cálculo de Custo e Provisão de Empregado</title>
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <script src="script_calc_custo_colaborador.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custo de colaborador · VR Moraes</title>
+<meta name="theme-color" content="#0a1d37">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="style.css">
+<script src="script_calc_custo_colaborador.js"></script>
 </head>
 <body>
-    <header>
-        <div class="logo-container">
-            <img src="https://i.ibb.co/QNXyRy4/TIMBRE.png" alt="Logo do Seu Escritório" style="margin: 20px; border-radius: 10px; width: 100%; height: auto; max-width: 850px;">
-        </div>
-
-    </header>
-
-   <div class="container">
-        <h2>Cálculo de Custo e Provisão de Empregado</h2>
-
-        <label>Salário Base</label>
-        <input class="input-field" id="salariobase" type="text" value="0.00" oninput="formatCurrency(this)">
-
-        <label>Vale Transporte</label>
-        <input class="input-field" id="valetransporte" type="text" value="0.00" oninput="formatCurrency(this)">
-
-        <label>Auxílio Alimentação</label>
-        <input class="input-field" id="auxilioalimentacao" type="text" value="0.00" oninput="formatCurrency(this)">
-       
-        <h2>CUSTO COLABORADOR</h2>
-
-        <h4>FGTS <span id="fgts" class="result">0.00</span></h4>
-        <h4>Férias <span id="ferias" class="result">0.00</span></h4>
-        <h4>1/3 de Férias (1/12) <span id="umtercoferias" class="result">0.00</span></h4>
-        <h4>13º Salário (1/12) <span id="decimoterceiro" class="result">0.00</span></h4>
-        <h4>FGTS sobre Férias (1/12) <span id="fgtsferias" class="result">0.00</span></h4>
-        <h4>FGTS sobre 1/3 de Férias (1/12) <span id="fgtsumtercoferias" class="result">0.00</span></h4>
-        <h4>FGTS 13º Salário (1/12) <span id="fgtsdecimoterceiro" class="result">0.00</span></h4>
-
-        <h2>PROVISÕES DISPENSA COLABORADOR</h2>
-
-        <h4>Aviso Prévio (1/12) - (Provisão) <span id="avisoprevio" class="result">0.00</span></h4>
-        <h4>FGTS Aviso Prévio (1/12) - (Provisão) <span id="fgtsavisoprevio" class="result">0.00</span></h4>
-        <h4>Multa FGTS Aviso Prévio (1/12) - (Provisão) <span id="multafgtsdecimoterceiro" class="result">0.00</span></h4>
-        <h4>Aviso Dias Trabalhados - (Provisão) <span id="avisotrabalhado" class="result">0.00</span></h4>
-
-        <h2>Resultados</h2>
-
-        <h4>Total Provisões <span id="totalprovisoes" class="result">0.00</span></h4>
-        <h4>Total Vale Transporte <span id="totalvt" class="result">0.00</span></h4>
-        <h4>Total Vale Alimentação <span id="totalva" class="result">0.00</span></h4>
-        <h4>Total Custo Colaborador <span id="totalcustocolab" class="result">0.00</span></h4>
-
-        <br>
-
-        <h2>Total Adicional</h2>
-
-        <div class="result-container">
-            <div class="result-item">
-                <h2>Mensal:</h2>
-                <h3><span id="total" class="result">0.00</span></h3>
-            </div>
-            <div class="result-item">
-                <h2>Por dia:</h2>
-                <h3><span id="totalDias" class="result">0.00</span></h3>
-            </div>
-            <div class="result-item">
-                <h2>Por Hora:</h2>
-                <h3><span id="totalHora" class="result">0.00</span></h3>
-            </div>
-            <div class="result-item">
-                <h2>Em percentual:</h2>
-                <h3><span id="totalPerc" class="result">0.00%</span></h3>
-            </div>
-        </div>
-
-        <h2>Total Adicional + Valor Mensal</h2>
-
-        <div class="result-container">
-            <div class="result-item">
-                <h2>Mensal:</h2>
-                <h3><span id="totalcustocolabGeral" class="result">0.00</span></h3>
-            </div>
-            <div class="result-item">
-                <h2>Por dia:</h3>
-                <h3><span id="totalDiasGeral" class="result">0.00</span></h3>
-            </div>
-            <div class="result-item">
-                <h2>Por Hora:</h2>
-                <h3><span id="totalHoraGeral" class="result">0.00</span></h3>
-            </div>
-        </div>
-
-        <br><br><br>
-
-        <div style="margin: 0 auto; text-align: center;">
-            <button onclick="calcularCustoColaborador()">Calcular Custo Colaborador</button>
-        </div>
-
-        <br>
-
-        <div style="text-align: center;">
-            <button onclick="window.location.href='index.html'">Página Principal</button>
-        </div>
-    </div>
+<script src="site.js"></script>
+<div class="topo"><div><h1>Custo de colaborador</h1><p>Quanto o empregado custa por mês além do salário, com encargos e provisões.</p></div></div>
+<main class="painel">
+  <div class="fixo">
+    <section class="bloco">
+      <h2>Dados do colaborador</h2>
+      <label for="salariobase">Salário base</label>
+      <input class="input-field" id="salariobase" type="text" inputmode="numeric" value="R$ 0,00" oninput="formatCurrency(this)">
+      <label for="valetransporte">Vale-transporte</label>
+      <input class="input-field" id="valetransporte" type="text" inputmode="numeric" value="R$ 0,00" oninput="formatCurrency(this)">
+      <label for="auxilioalimentacao">Auxílio-alimentação</label>
+      <input class="input-field" id="auxilioalimentacao" type="text" inputmode="numeric" value="R$ 0,00" oninput="formatCurrency(this)">
+      <button type="button" class="calcular" onclick="calcularCustoColaborador()">Calcular custo</button>
+    </section>
+  </div>
+  <div>
+    <section class="bloco destaque">
+      <p>Custo total por mês, com salário</p>
+      <span id="totalcustocolabGeral" class="grande">R$ 0,00</span>
+      <div class="numeros"><p>Por dia<span id="totalDiasGeral" class="result">R$ 0,00</span></p><p>Por hora<span id="totalHoraGeral" class="result">R$ 0,00</span></p></div>
+    </section>
+    <section class="bloco">
+      <h2>Adicional sobre o salário</h2>
+      <p class="linha soma">Por mês <span id="total" class="result">R$ 0,00</span></p>
+      <p class="linha">Por dia <span id="totalDias" class="result">R$ 0,00</span></p>
+      <p class="linha">Por hora <span id="totalHora" class="result">R$ 0,00</span></p>
+      <p class="linha">Em percentual <span id="totalPerc" class="result">0,00%</span></p>
+    </section>
+    <section class="bloco">
+      <h2>Custo do colaborador</h2>
+      <p class="linha">FGTS <span id="fgts" class="result">R$ 0,00</span></p>
+      <p class="linha">Férias <span id="ferias" class="result">R$ 0,00</span></p>
+      <p class="linha">1/3 de férias (1/12) <span id="umtercoferias" class="result">R$ 0,00</span></p>
+      <p class="linha">13º salário (1/12) <span id="decimoterceiro" class="result">R$ 0,00</span></p>
+      <p class="linha">FGTS sobre férias (1/12) <span id="fgtsferias" class="result">R$ 0,00</span></p>
+      <p class="linha">FGTS sobre 1/3 de férias (1/12) <span id="fgtsumtercoferias" class="result">R$ 0,00</span></p>
+      <p class="linha">FGTS sobre 13º salário (1/12) <span id="fgtsdecimoterceiro" class="result">R$ 0,00</span></p>
+      <p class="linha">Aviso dias trabalhados (provisão) <span id="avisotrabalhado" class="result">R$ 0,00</span></p>
+      <p class="linha soma">Total custo colaborador <span id="totalcustocolab" class="result">R$ 0,00</span></p>
+    </section>
+    <section class="bloco">
+      <h2>Provisões para dispensa</h2>
+      <p class="linha">Aviso prévio (1/12) <span id="avisoprevio" class="result">R$ 0,00</span></p>
+      <p class="linha">FGTS sobre aviso prévio (1/12) <span id="fgtsavisoprevio" class="result">R$ 0,00</span></p>
+      <p class="linha">Multa do FGTS (1/12) <span id="multafgtsdecimoterceiro" class="result">R$ 0,00</span></p>
+      <p class="linha soma">Total provisões <span id="totalprovisoes" class="result">R$ 0,00</span></p>
+    </section>
+    <section class="bloco">
+      <h2>Benefícios</h2>
+      <p class="linha">Vale-transporte <span id="totalvt" class="result">R$ 0,00</span></p>
+      <p class="linha">Auxílio-alimentação <span id="totalva" class="result">R$ 0,00</span></p>
+    </section>
+  </div>
+</main>
 </body>
 </html>
