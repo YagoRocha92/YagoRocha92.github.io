@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área do cliente | VR Moraes Assessoria Contábil</title>
+<meta name="description" content="Acesso dos clientes da VR Moraes ao portal com guias, contrato social, certidões e outros documentos da empresa.">
+<meta name="theme-color" content="#0a2347">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font:400 17px/1.6 var(--vrs-text);color:var(--vrs-ink);background:#fff;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--vrs-title);line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(30px,3.5vw,44px);font-weight:300;letter-spacing:-.015em}h2 b,h1 b{font-weight:700}
+.w{max-width:1240px;margin:0 auto;padding:0 20px;position:relative}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 30px;border-radius:30px;font:600 17px/1.25 var(--vrs-text);text-decoration:none;text-align:center;transition:background .15s,color .15s}
+.ouro{background:var(--vrs-ouro);color:var(--vrs-night)}.ouro:hover{background:#ffd56e}
+.vaz{box-shadow:inset 0 0 0 2px currentColor;color:#fff}.vaz:hover{background:#fff;color:var(--vrs-night)}
+.az{background:var(--vrs-viva);color:#fff}.az:hover{background:var(--vrs-funda)}
+:focus-visible{outline:3px solid var(--vrs-ouro);outline-offset:3px}.claro :focus-visible{outline-color:var(--vrs-viva)}
+.marca{position:absolute;pointer-events:none}
+
+.topo{position:relative;margin-top:-77px;padding:77px 0 0;color:#fff;background:linear-gradient(104deg,#0a2347 8%,#10508f 56%,#2f9be0);clip-path:polygon(0 0,100% 0,100% calc(100% - 6vw),0 100%);overflow:hidden}
+.topo .marca{right:-6vw;top:20px;width:min(820px,62vw);opacity:.14}
+.topo .w{padding-top:clamp(56px,8vw,110px);padding-bottom:calc(6vw + clamp(56px,7vw,96px))}
+.topo h1{font-size:clamp(38px,4.7vw,62px);font-weight:300;letter-spacing:-.02em;max-width:13em}
+.topo p{margin:22px 0 32px;font-size:19px;color:#d6e8f8;max-width:31em}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+
+.onde{padding:clamp(48px,6vw,84px) 0}
+.onde .w{display:grid;grid-template-columns:.8fr 1.3fr;gap:clamp(30px,5vw,80px);align-items:start}
+.onde .txt p{margin-top:16px;color:var(--vrs-muted)}
+.lista li{display:grid;grid-template-columns:1fr 220px;gap:4px 20px;align-items:center;padding:17px 0;border-bottom:1px solid var(--vrs-line)}
+.lista li:first-child{padding-top:0}
+.lista b{font:500 19px/1.35 var(--vrs-title);color:var(--vrs-funda)}
+.lista span{display:flex;align-items:center;gap:10px;color:var(--vrs-muted);font-size:16px}.lista .ic{color:var(--vrs-viva)}
+.lista a{color:var(--vrs-viva);font-size:15.5px;justify-self:start}
+
+.prim{background:#eaf3fb;clip-path:polygon(0 0,100% 5vw,100% 100%,0 calc(100% - 5vw));padding:calc(5vw + 50px) 0 calc(5vw + 56px)}
+.prim ol{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:48px 0 42px}
+.prim li>i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--vrs-viva);color:#fff;font:700 23px/1 var(--vrs-title);margin-bottom:18px}
+.prim h3{font-size:21px;font-weight:600;color:var(--vrs-funda);margin-bottom:8px}.prim li p{font-size:16px;color:var(--vrs-muted)}
+
+.seg{padding:clamp(40px,5vw,72px) 0 clamp(64px,7vw,100px)}
+.seg .w>div{background:var(--vrs-funda);color:#fff;border-radius:26px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:1fr 1.2fr;gap:26px 60px;align-items:center}
+.seg ul{display:grid;gap:14px}.seg li{display:flex;gap:14px;color:#d6e8f8}.seg .ic{color:var(--vrs-ouro);margin-top:3px}
+.seg .b{margin-top:26px}.seg :focus-visible{outline-color:var(--vrs-ouro)}
+@media(max-width:900px){.topo{margin-top:-63px;padding-top:63px}.topo .marca{width:140vw;right:-60vw}.onde .w,.seg .w>div{grid-template-columns:1fr}.prim ol{grid-template-columns:1fr;gap:26px}.prim li{position:relative;padding-left:74px;min-height:56px}.prim li>i{position:absolute;left:0;top:0}}
+@media(max-width:680px){.b{width:100%}.lista li{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<script src="site.js"></script>
+<main>
+  <section class="topo"><svg class="marca" viewBox="0 0 822 515" aria-hidden="true" fill="#fff"><path d="M0 0H75Q155 8 188 85L288 322Q320 392 360 400L335 470Q310 515 265 515Q215 515 192 465Z"/><path d="M267 285L350 95Q390 0 510 0H630C740 0 813 75 813 165C813 240 770 295 705 320L822 515H675L567 335H425Q415 333 419 322L467 215Q471 207 480 207H625a39.5 39.5 0 0 0 0-79H482L360 400Q315 392 288 330Z"/></svg><div class="w">
+    <h1>Os documentos da sua empresa <b>em um só lugar</b></h1>
+    <p>Guias, contrato social, certidões e mensagens ficam no Portal do Cliente do Nibo, o sistema que usamos no escritório.</p>
+    <div class="acoes"><a class="b ouro" href="https://passport.nibo.com.br/account/login" target="_blank" rel="noopener">Entrar no portal</a><a class="b vaz" href="#primeiro-acesso">É meu primeiro acesso</a></div>
+  </div></section>
+
+  <section class="onde claro"><div class="w">
+    <div class="txt"><h2>Onde está <b>cada documento</b></h2><p>Os documentos fixos da empresa ficam no Arquivo permanente, separados por pasta.</p><p>Não achou algum? Peça pelo WhatsApp e nós colocamos no portal.</p></div>
+    <ul class="lista"><li><b>Contrato social e alterações</b><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 3h10v10H3z"/></svg>Contrato social</span></li><li><b>Cartão CNPJ</b><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 3h10v10H3z"/></svg>Outros</span> <a href="https://solucoes.receita.fazenda.gov.br/Servicos/cnpjreva/" target="_blank" rel="noopener">Emitir atualizado na Receita</a></li><li><b>RG, CPF e comprovante dos sócios</b><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 3h10v10H3z"/></svg>Sócios</span></li><li><b>Certidões negativas</b><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 3h10v10H3z"/></svg>Certidões</span></li><li><b>Procurações</b><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 3h10v10H3z"/></svg>Procurações</span></li><li><b>Certificado digital</b><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 3h10v10H3z"/></svg>Certificados digitais</span></li><li><b>Inscrição estadual, municipal e alvará</b><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 3h10v10H3z"/></svg>Outros</span></li></ul>
+  </div></section>
+
+  <section class="prim claro" id="primeiro-acesso"><div class="w">
+    <h2>Como fazer o <b>primeiro acesso</b></h2>
+    <ol><li><i>1</i><h3>Abra o convite</h3><p>O Nibo envia um e-mail de boas-vindas para o endereço que você cadastrou no escritório. Olhe também o spam.</p></li><li><i>2</i><h3>Crie sua senha</h3><p>Use ao menos 8 caracteres, com letra maiúscula, letra minúscula, número e símbolo.</p></li><li><i>3</i><h3>Entre no portal</h3><p>Nas próximas vezes, use o botão desta página com o mesmo e-mail e a senha criada.</p></li></ol>
+    <a class="b az" href="https://wa.me/5516997493579?text=Ol%C3%A1%2C%20VR%20Moraes%21%20N%C3%A3o%20recebi%20o%20convite%20do%20Portal%20do%20Cliente%20do%20Nibo." target="_blank" rel="noopener">Não recebi o convite</a>
+  </div></section>
+
+  <section class="seg"><div class="w"><div>
+    <h2>Cuide do <b>seu acesso</b></h2>
+    <ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg>Confira se o endereço termina em nibo.com.br antes de digitar a senha.</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>O escritório nunca pede a sua senha, nem por WhatsApp nem por telefone.</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M17 9l4 4M21 9l-4 4"/></svg>Se um sócio ou funcionário deixar a empresa, avise para retirarmos o acesso.</li></ul>
+  </div></div></section>
+</main>
+</body>
+</html>
