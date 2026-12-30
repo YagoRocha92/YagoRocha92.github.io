@@ -73,8 +73,8 @@ html{scroll-padding-top:92px}
 }
 
 /* ================= Simulador tributário ================= */
-/* Os balões de ajuda alargavam a página no celular */
-.pg-sim{overflow-x:clip}
+/* No celular os balões de ajuda saíam da tela: abrem fixos no rodapé */
+@media(max-width:640px){.pg-sim .tip::after,.pg-sim .tip.tip-l::after{position:fixed;left:16px;right:16px;bottom:16px;width:auto;transform:none;font-size:14px}}
 .pg-sim{--font-num:var(--vrs-title);--radius:16px;--radius-sm:10px;--maxw:1240px;font-variant-numeric:tabular-nums}
 :root:not([data-theme=dark]) .pg-sim{--bg:#eef3f8}
 .pg-sim{overflow-x:clip}
