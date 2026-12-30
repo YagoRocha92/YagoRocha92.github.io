@@ -33,6 +33,10 @@ h2{font-size:clamp(30px,3.5vw,44px);font-weight:300;letter-spacing:-.015em}h2 b,
 .topo p{margin:22px 0 32px;font-size:19px;color:#d6e8f8;max-width:31em}
 .acoes{display:flex;flex-wrap:wrap;gap:12px}
 
+.menus{padding:clamp(40px,5vw,70px) 0 0}
+.menus ul{display:grid;grid-template-columns:repeat(5,1fr);gap:32px;margin-top:40px;padding-bottom:clamp(40px,5vw,64px);border-bottom:1px solid var(--vrs-line)}
+.menus .ic{width:52px;height:52px;padding:13px;border-radius:15px;background:#e2f0fb;color:var(--vrs-viva)}
+.menus h3{font-size:20px;font-weight:600;color:var(--vrs-funda);margin:18px 0 8px}.menus p{font-size:16px;color:var(--vrs-muted)}
 .onde{padding:clamp(48px,6vw,84px) 0}
 .onde .w{display:grid;grid-template-columns:.8fr 1.3fr;gap:clamp(30px,5vw,80px);align-items:start}
 .onde .txt p{margin-top:16px;color:var(--vrs-muted)}
@@ -51,8 +55,9 @@ h2{font-size:clamp(30px,3.5vw,44px);font-weight:300;letter-spacing:-.015em}h2 b,
 .seg .w>div{background:var(--vrs-funda);color:#fff;border-radius:26px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:1fr 1.2fr;gap:26px 60px;align-items:center}
 .seg ul{display:grid;gap:14px}.seg li{display:flex;gap:14px;color:#d6e8f8}.seg .ic{color:var(--vrs-ouro);margin-top:3px}
 .seg .b{margin-top:26px}.seg :focus-visible{outline-color:var(--vrs-ouro)}
+@media(max-width:1060px){.menus ul{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.topo{margin-top:-63px;padding-top:63px}.topo .marca{width:140vw;right:-60vw}.onde .w,.seg .w>div{grid-template-columns:1fr}.prim ol{grid-template-columns:1fr;gap:26px}.prim li{position:relative;padding-left:74px;min-height:56px}.prim li>i{position:absolute;left:0;top:0}}
-@media(max-width:680px){.b{width:100%}.lista li{grid-template-columns:1fr}}
+@media(max-width:680px){.b{width:100%}.lista li{grid-template-columns:1fr}.menus ul{grid-template-columns:1fr;gap:24px}.menus li{display:grid;grid-template-columns:52px 1fr;gap:0 16px}.menus .ic{grid-row:1/3}.menus h3{margin:0 0 4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -63,6 +68,11 @@ h2{font-size:clamp(30px,3.5vw,44px);font-weight:300;letter-spacing:-.015em}h2 b,
     <h1>Os documentos da sua empresa <b>em um só lugar</b></h1>
     <p>Guias, contrato social, certidões e mensagens ficam no Portal do Cliente do Nibo, o sistema que usamos no escritório.</p>
     <div class="acoes"><a class="b ouro" href="https://passport.nibo.com.br/account/login" target="_blank" rel="noopener">Entrar no portal</a><a class="b vaz" href="#primeiro-acesso">É meu primeiro acesso</a></div>
+  </div></section>
+
+  <section class="menus claro"><div class="w">
+    <h2>O que você faz <b>em cada menu</b></h2>
+    <ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M7.5 10l4.5 4.5L16.500 10M4 17v4h16v-4"/></svg><h3>Documentos recebidos</h3><p>Guias, folha e relatórios que o escritório enviou para você.</p></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.500L12 4l4.500 4.500M4 17v4h16v-4"/></svg><h3>Enviar documentos</h3><p>Mande notas, extratos e comprovantes direto para o escritório.</p></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 3h10v10H3z"/></svg><h3>Arquivo permanente</h3><p>Contrato social, certidões e outros documentos fixos da empresa.</p></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/></svg><h3>Mensagens</h3><p>Fale com o escritório e acompanhe as respostas.</p></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.500 3.500-7 8-7s7.400 2.500 8 7"/></svg><h3>Sobre meu contador</h3><p>Os dados de contato do escritório.</p></li></ul>
   </div></section>
 
   <section class="onde claro"><div class="w">
