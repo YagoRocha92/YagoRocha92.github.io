@@ -1004,6 +1004,8 @@ const TOL_DIARIA   = 10;
 const LIMITE_HE_BANCO_DIA = 120;   // art. 59 CLT — máximo 2h extras/dia compensáveis
 const INTERVALO_MINIMO = 60;       // art. 71 CLT — jornada > 6h exige intervalo mínimo de 1h
 const LIMITE_JORNADA_INTRA = 360;  // 6h
+const INTERVALO_CURTO = 15;        // art. 71, §1º, CLT — jornada > 4h e até 6h exige 15 min
+const LIMITE_JORNADA_CURTA = 240;  // 4h
 
 function hhmmParaMin(s){
   if (!s) return null;
@@ -1228,12 +1230,15 @@ function apurarDia(dia, cfg){
 
   // Intrajornada (art. 71 CLT): jornada > 6h exige intervalo mínimo de 1h — ou o mínimo
   // reduzido por CCT/ACT (art. 611-A, III, CLT, nunca abaixo de 30 min), se configurado.
-  if (trabalhado > LIMITE_JORNADA_INTRA){
+  // Acima de 4h e até 6h, o mínimo é de 15 min (art. 71, §1º) e a redução por CCT não se aplica.
+  if (trabalhado > LIMITE_JORNADA_CURTA){
     let intervalo = 0;
     if (ints.length === 2) intervalo = ints[1][0] - ints[0][1];
-    const minimoAplicavel = (cfg.intervaloMinimo != null) ? cfg.intervaloMinimo : INTERVALO_MINIMO;
+    const minimoAplicavel = trabalhado <= LIMITE_JORNADA_INTRA ? INTERVALO_CURTO
+      : (cfg.intervaloMinimo != null) ? cfg.intervaloMinimo : INTERVALO_MINIMO;
     if (intervalo < minimoAplicavel){
       res.intra = minimoAplicavel - intervalo;
+      res.intraMinimo = minimoAplicavel;
     }
   }
 
@@ -1657,12 +1662,23 @@ if (typeof document !== "undefined"){
     return Array.from(corpo.querySelectorAll("input[type=time]")).some(i => i.value);
   }
 
+  /* Os demais colaboradores ficam só em memória: sem olhar para eles, a troca de
+     mês com um cartão vazio na tela apagava os horários dos outros sem aviso.
+     Tipos marcados à mão (falta, atestado, folga…) também são lançamento. */
+  const TIPOS_MANUAIS = ["falta","justificada","folga","folga_comp","folga_dsr","feriado_comp","domingo_trabalhado"];
+  function haLancamentos(){
+    return temHorariosLancados() ||
+      Array.from(corpo.querySelectorAll(".c-tipo")).some(s => TIPOS_MANUAIS.includes(s.value)) ||
+      colaboradores.some((c, i) => i !== colabAtivo && c && (c.linhas || []).some(l =>
+        l.e1 || l.s1 || l.e2 || l.s2 || TIPOS_MANUAIS.includes(l.tipo)));
+  }
+
   function gerarMes(forcar){
     const periodo = calcularPeriodoFechamento(mesRef.value);
     if (!periodo) return;
 
-    if (!forcar && temHorariosLancados()){
-      const ok = confirm("Alterar o mês/fechamento regenera o período e descarta os horários já lançados" +
+    if (!forcar && haLancamentos()){
+      const ok = confirm("Alterar o mês/fechamento regenera o período e descarta os horários e marcações já lançados" +
         (colaboradores.length > 1 ? " de TODOS os " + colaboradores.length + " colaboradores" : "") +
         ".\nDeseja continuar? (use \"Salvar rascunho\" antes, se precisar)");
       if (!ok){
@@ -2012,7 +2028,7 @@ if (typeof document !== "undefined"){
       let flagIntra = "";
       if (r.intra > 0){
         diasComIntra++;
-        flagIntra = ` <span class="flag-intra" title="Intervalo intrajornada inferior ao mínimo aplicável (${cfg.intervaloMinimo} min) em jornada superior a 6h (art. 71 CLT). Período suprimido: ${minParaHHMM(r.intra)} — indenizado com +50%.">intraj.</span>`;
+        flagIntra = ` <span class="flag-intra" title="Intervalo intrajornada inferior ao mínimo aplicável (${r.intraMinimo} min) em jornada superior a ${r.intraMinimo === INTERVALO_CURTO ? "4h (art. 71, §1º, CLT)" : "6h (art. 71 CLT)"}. Período suprimido: ${minParaHHMM(r.intra)} — indenizado com +50%.">intraj.</span>`;
       }
 
       if (r.trabalhado === 0){
@@ -2050,9 +2066,9 @@ if (typeof document !== "undefined"){
 
     const alertaIntra = document.getElementById("alertaIntra");
     preencherPainelCompensacao(R, diasLidos);
-    const baseLegal = cfg.intervaloMinimo < 60
+    const baseLegal = (cfg.intervaloMinimo < 60
       ? `mínimo de ${cfg.intervaloMinimo} min reduzido por CCT/ACT (art. 611-A, III, CLT)`
-      : `mínimo de 1h (art. 71, CLT)`;
+      : `mínimo de 1h (art. 71, CLT)`) + ` em jornada acima de 6h, ou de 15 min acima de 4h (art. 71, §1º)`;
     if (R.tot.intra > 0){
       alertaIntra.style.display = "block";
       if (cfg.pagarIntra){

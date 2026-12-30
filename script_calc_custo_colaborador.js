@@ -15,7 +15,7 @@
     const fgtsDecimoTerceiro = salariobase / 150;
     const avisoPrevio = salariobase / 12;
     const fgtsAvisoPrevio = salariobase / 150;
-    const multaFgts = salariobase * 0.02;
+    const multaFgts = salariobase * 0.08 * 0.40; // 40% sobre o FGTS de 8% = 3,2% do salário
 
     const custocolab = fgts + ferias + provisaoAvisoTrab + umTercoFerias + decimoTerceiro + fgtsFerias
     + fgtsUmTercoFerias + fgtsDecimoTerceiro;
@@ -25,7 +25,7 @@
     const custoTotal = custocolab + avisoPrevio + fgtsAvisoPrevio +  multaFgts 
     + valetransporte + auxilioalimentacao;
 
-    const totalPercentual = (custoTotal/salariobase) * 100;
+    const totalPercentual = salariobase > 0 ? (custoTotal/salariobase) * 100 : 0;
 
     const totalPorDia = (custoTotal/30);
 
@@ -77,7 +77,7 @@ function formatCurrency(input) {
     value = value.replace(/\D/g, '');
 
     // Divide por 100 para inserir os centavos
-    value = (parseInt(value) / 100).toFixed(2).toString();
+    value = (parseInt(value || '0', 10) / 100).toFixed(2).toString();
 
     // Substitui ponto por vírgula
     value = value.replace('.', ',');

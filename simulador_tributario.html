@@ -469,7 +469,7 @@
           <div id="mistaLines"></div>
           <button type="button" id="addMistaBtn" class="mini-btn">+ adicionar linha</button>
           <div class="mista-total" id="mistaTotal"></div>
-          <span class="hint">No Simples cada linha é segregada pelo seu anexo (sobre o RBT12 total). No LP as presunções somam. O % é ISS (serviço) ou ICMS (comércio), aplicado só no LP. O Fator R usa a RBT12 total (comércio incluído no denominador), então a receita de comércio dilui o índice — use "Serviço Anexo III/V fixo" se quiser travar o enquadramento de uma linha.</span>
+          <span class="hint">No Simples cada linha é segregada pelo seu anexo (sobre o RBT12 total). No LP as presunções somam. O % é ISS (serviço) ou ICMS (comércio), aplicado no LP e, acima do sublimite de R$ 3,6 mi, também no Simples. O Fator R usa a RBT12 total (comércio incluído no denominador), então a receita de comércio dilui o índice — use "Serviço Anexo III/V fixo" se quiser travar o enquadramento de uma linha.</span>
         </div>
         <span class="adv-toggle" id="advToggle">⚙ Ajustes avançados de enquadramento</span>
         <div class="adv-body" id="advBody">
@@ -586,15 +586,20 @@
             <div class="field">
               <label>Patronal CLT (CPP+RAT+Terc.)</label>
               <div class="input-wrap"><input type="number" id="valPatronal" class="has-suffix calc-trigger" min="0" step="0.1" value="27.8"><span class="suffix">%</span></div>
-              <span class="hint">Só no LP e no Anexo IV.</span>
+              <span class="hint">Só no Lucro Presumido.</span>
+            </div>
+            <div class="field">
+              <label>RAT no Anexo IV</label>
+              <div class="input-wrap"><input type="number" id="valRat" class="has-suffix calc-trigger" min="0" max="6" step="0.1" value="2"><span class="suffix">%</span></div>
+              <span class="hint">Sobre a folha CLT: 1, 2 ou 3% conforme o risco da atividade, ajustado pelo FAP.</span>
             </div>
           </div>
           <div class="field" style="margin-bottom:0">
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600">
               <input type="checkbox" id="clt13" style="width:18px;height:18px;accent-color:var(--primary)" checked onchange="recalc()">
-              Provisionar 13º + férias + 1/3 (custo real)
+              Provisionar 13º + 1/3 de férias (11,11%)
             </label>
-            <span class="hint">Entra só na Caixa Real (custo). Não compõe o Fator R, que é apurado pelo regime de caixa (CGSN 140/2018, art. 18 § único) — provisões só contam quando pagas. Para o Fator R exato, use o campo "massa salarial real (12m)".</span>
+            <span class="hint">O salário do mês de férias já está nos 12 salários do ano; não inclui substituto. Entra só na Caixa Real (custo). Não compõe o Fator R, que é apurado pelo regime de caixa (CGSN 140/2018, art. 18 § único) — provisões só contam quando pagas. Para o Fator R exato, use o campo "massa salarial real (12m)".</span>
           </div>
         </div>
         <div id="hintSemEmpregados" style="font-size:.8rem;color:var(--text-soft)">Operação sem CLT. Custos de folha zerados.</div>
@@ -620,6 +625,7 @@
           <p class="tagline" id="descSimples">Enquadramento…</p>
           <div class="line"><span class="k">Impostos PJ (DAS)</span><span class="v" id="outDas">R$ 0,00</span></div>
           <div class="line" id="lineIssFixoSN" style="display:none"><span class="k">ISS fixo (município, fora do DAS)</span><span class="v" id="outIssFixoSN">R$ 0,00</span></div>
+          <div class="line" id="lineForaSN" style="display:none"><span class="k" id="foraSNK">ICMS/ISS (fora do DAS)</span><span class="v" id="outForaSN">R$ 0,00</span></div>
           <div class="line"><span class="k">Custos Operacionais</span><span class="v" id="outCustoSimples">R$ 0,00</span></div>
           <div class="line"><span class="k">Custo CLT (salário+FGTS)</span><span class="v" id="outFolhaSimples">R$ 0,00</span></div>
           <div class="line"><span class="k" id="patSimplesK">Encargo Patronal</span><span class="v" id="outPatSimples">Isento</span></div>
@@ -867,7 +873,7 @@ const ANOS = {
         fonteIrrf:"MP 1.294/2025 (tabela a partir de maio/2025)"},
   2026:{salMin:1621.00,tetoInss:8475.55,depDed:189.59,descSimpl:607.20,simplAnual:17640.00,educTeto:3561.50,
         redutor:{ mensalIsencao:5000, mensalTeto:7350, mensalBase:978.62, mensalCoef:0.133145,
-                  anualIsencao:60000, anualTeto:88200, anualBase:11743.44, anualCoef:0.133145 },
+                  anualIsencao:60000, anualTeto:88200, anualBase:8429.73, anualCoef:0.095575 },
         irrf:[[2428.80,0,0],[2826.65,.075,182.16],[3751.05,.15,394.16],[4664.68,.225,675.49],[Infinity,.275,908.73]],
         fonteIrrf:"MP 1.294/2025 + redutor da Lei 15.270/2025"}
 };
@@ -894,7 +900,7 @@ const PERFIS = {
   saude_servico:   {presIR:32,presCSLL:32,sn:"fatorR",iss:"ISS",red:"saude60",hint:"LP por serviços (32%). No Simples, Fator R define Anexo III ou V."},
   saude_hospitalar:{presIR:8, presCSLL:12,sn:"fatorR",iss:"ISS",red:"saude60",hint:"Equiparação hospitalar: exige sociedade empresária + normas ANVISA (RDC 50) e procedimentos além de consulta."},
   servico_fatorR:  {presIR:32,presCSLL:32,sn:"fatorR",iss:"ISS",red:"reg30",hint:"Serviços intelectuais: Anexo III se Fator R ≥ 28%, senão Anexo V."},
-  servico_anexoIV: {presIR:32,presCSLL:32,sn:"IV",   iss:"ISS",red:"reg30",hint:"Anexo IV: o INSS patronal (20%) é recolhido FORA do DAS, via GPS."},
+  servico_anexoIV: {presIR:32,presCSLL:32,sn:"IV",   iss:"ISS",red:"reg30",hint:"Anexo IV: o INSS patronal (20% + RAT) é recolhido FORA do DAS."},
   comercio:        {presIR:8, presCSLL:12,sn:"I",    iss:"ICMS",red:"padrao",hint:"Comércio: Anexo I. No LP o consumo é ICMS (apuração real depende de créditos)."},
   industria:       {presIR:8, presCSLL:12,sn:"II",   iss:"ICMS",red:"padrao",hint:"Indústria: Anexo II. IPI à parte no LP; no Anexo II já está no DAS."},
   transp_carga:    {presIR:8, presCSLL:12,sn:"III",  iss:"ICMS",red:"padrao",hint:"Transporte de cargas: presunção 8%/12%. Consumo via ICMS."},
@@ -942,6 +948,9 @@ const IRPFM = {
 
 /* Fator R — serviço vai ao Anexo III se massa/RBT12 ≥ 28% (LC 123/2006) */
 const FATOR_R_LIMITE = 0.28;
+
+/* Sublimite de ICMS/ISS no Simples (LC 123/2006, arts. 13-A e 19) */
+const SUBLIMITE_SN = 3600000;
 
 /* Reforma — decomposição da alíquota de referência (LC 214/2025, art. 125) */
 const REFORMA = { cbsRef:8.8, ibsRef:17.7, refTotal:26.5 };
@@ -992,11 +1001,12 @@ function lerContexto(){
   const temCLT=document.getElementById('checkEmpregados').checked;
   const folhaBase=temCLT?getVal('valFolha'):0;
   const provisao=temCLT && document.getElementById('clt13').checked;
-  const folha=provisao?folhaBase*1.222:folhaBase;   // custo real → Caixa Real, lucro e patronal
+  const folha=provisao?folhaBase*(1+1/12+1/36):folhaBase;   // + 13º (1/12) e 1/3 de férias (1/36) = 11,11%; o salário das férias já está nos 12 meses
   const fgts=folha*0.08;
   const folhaFR=folhaBase;                            // Fator R: regime de caixa (sem provisão por competência)
   const fgtsFR=folhaBase*0.08;
   const patCltRate=(getVal('valPatronal')||27.8)/100;
+  const ratRate=getVal('valRat')/100;
   const issFixoOn=document.getElementById('issFixoCheck').checked;
   const issRate=getVal('valIss')/100;
   const issFixo=getVal('valIssFixo');
@@ -1012,11 +1022,11 @@ function lerContexto(){
   const massa12=rbtRealOn?getVal('valMassa12'):0;
   const mista=document.getElementById('mistaCheck').checked;
   const streams=mista?getStreams():null;
-  return {A,custosOp,folha,fgts,folhaFR,fgtsFR,patCltRate,issFixoOn,issRate,issFixo,ehIndustria,ipi,presIR,presCSLL,socios,snModo,rbt12Override,massa12,mista,streams,issLabel:document.getElementById('issLpK').textContent};
+  return {A,custosOp,folha,fgts,folhaFR,fgtsFR,patCltRate,ratRate,issFixoOn,issRate,issFixo,ehIndustria,ipi,presIR,presCSLL,socios,snModo,rbt12Override,massa12,mista,streams,issLabel:document.getElementById('issLpK').textContent};
 }
 
 function simular(fat,ctx){
-  const {A,custosOp,folha,fgts,patCltRate,issFixoOn,issRate,issFixo,ipi,presIR,presCSLL,socios,snModo}=ctx;
+  const {A,custosOp,folha,fgts,patCltRate,ratRate,issFixoOn,issRate,issFixo,ipi,presIR,presCSLL,socios,snModo}=ctx;
   let proTotal=0,inssPF=0,irrfPF=0; const detPF=[];
   for(const s of socios){ const r=calcPF(s.pro,s.dep,A); proTotal+=s.pro; inssPF+=r.inss; irrfPF+=r.irrf; detPF.push(r); }
   const retPF=inssPF+irrfPF;
@@ -1061,9 +1071,10 @@ function simular(fat,ctx){
     ipiLp=ipi;
   }
   const issShareSN=issFixoSN>0?1:0;
-  const patSimples=anexoIV?0.20*(proTotal+folha):0;
-  const cargaSN=das+issFixoSN+patSimples+retPF;
-  const lucroSN=fat-(das+issFixoSN+custosOp+folha+fgts+patSimples+retPF);
+  const patSimples=anexoIV?0.20*(proTotal+folha)+ratRate*folha:0;   // CPP 20% + RAT sobre a folha (Lei 8.212, art. 22, I a III); Terceiros não incidem no Simples
+  const foraSN=rbt12>SUBLIMITE_SN?consumo:0;   // acima do sublimite, ICMS/ISS saem do DAS (a 6ª faixa já não os contém) e seguem o regime normal
+  const cargaSN=das+issFixoSN+foraSN+patSimples+retPF;
+  const lucroSN=fat-(das+issFixoSN+foraSN+custosOp+folha+fgts+patSimples+retPF);
   const irpj=baseIR*LP.irpj, csll=baseCSLL*LP.csll;
   const fatTrim=getVal('fatTrimestre');
   let adic, adicTrimestral=false, baseIRtrim=0;
@@ -1082,7 +1093,7 @@ function simular(fat,ctx){
   const patLp=proTotal*0.20+folha*patCltRate;
   const cargaLP=irpj+adic+csll+pisCofins+consumo+ipiLp+patLp+retPF;
   const lucroLP=fat-(irpj+adic+csll+pisCofins+consumo+ipiLp+custosOp+folha+fgts+patLp+retPF);
-  return {fat,proTotal,inssPF,irrfPF,retPF,detPF,rbt12,massaAnual,fatorR,temFatorR,anexo,anexoIV,fSN,efSN,efTab,das,issFixoSN,issShareSN,patSimples,cargaSN,lucroSN,
+  return {fat,proTotal,inssPF,irrfPF,retPF,detPF,rbt12,massaAnual,fatorR,temFatorR,anexo,anexoIV,fSN,efSN,efTab,das,issFixoSN,foraSN,issShareSN,patSimples,cargaSN,lucroSN,
           baseIR,baseCSLL,irpj,adic,adicTrimestral,baseIRtrim,csll,pisCofins,icmsExcluido,basePisCofins,consumo,ipi:ipiLp,patLp,cargaLP,lucroLP};
 }
 
@@ -1286,7 +1297,8 @@ function memoriaHTML(R,ctx){
       <div class="mem-formula">efetiva (tabela) = (${fmtBRL.format(R.rbt12)} × ${fmtPct(R.fSN.nom*100)} − ${fmtBRL.format(R.fSN.pd)}) ÷ ${fmtBRL.format(R.rbt12)} = ${fmtPct(R.efTab*100)}${R.issShareSN>0?`<br>(−) ISS retirado do DAS (${fmtPct((1-R.efSN/R.efTab)*100)} da alíquota) → recolhido fixo à parte<br>efetiva sobre o DAS = ${fmtPct(R.efSN*100)}`:''}<br>DAS = ${fmtBRL.format(R.fat)} × ${fmtPct(R.efSN*100)} = ${fmtBRL.format(R.das)}</div></div>`;
   }
   if(R.issFixoSN>0) sn+=`<div class="mem-block"><b>ISS fixo (município, fora do DAS)</b><div class="mem-formula">${fmtBRL.format(R.issFixoSN)}</div></div>`;
-  if(R.anexoIV) sn+=`<div class="mem-block"><b>CPP patronal (fora do DAS)</b><div class="mem-formula">20% × (pró-labore ${fmtBRL.format(R.proTotal)} + folha) = ${fmtBRL.format(R.patSimples)}</div></div>`;
+  if(R.foraSN>0) sn+=`<div class="mem-block"><b>ICMS/ISS fora do DAS (acima do sublimite de ${fmtBRL.format(SUBLIMITE_SN)})</b><div class="mem-formula">mesmo valor apurado no Lucro Presumido = ${fmtBRL.format(R.foraSN)}</div></div>`;
+  if(R.anexoIV) sn+=`<div class="mem-block"><b>Patronal: CPP + RAT (fora do DAS)</b><div class="mem-formula">20% × (pró-labore ${fmtBRL.format(R.proTotal)} + folha ${fmtBRL.format(ctx.folha)})<br>+ RAT ${fmtPct(ctx.ratRate*100)} × folha<br>total = ${fmtBRL.format(R.patSimples)}</div></div>`;
   sn+=memSociosHTML(R,A);
   sn+=`</div>`;
   /* Coluna LP */
@@ -1362,7 +1374,7 @@ function validar(R,ctx){
   if(R.fat>0 && R.lucroLP<0) av.push({t:'erro',m:`No Lucro Presumido, as saídas superam o faturamento — sobra líquida negativa de ${fmtBRL.format(-R.lucroLP)}/mês. Atenção: o IRPJ/CSLL incide sobre base presumida mesmo com prejuízo contábil.`});
 
   /* ---- AVISOS / atenção ---- */
-  if(R.rbt12>3600000 && R.rbt12<=4800000) av.push({t:'aviso',m:`RBT12 acima de R$ 3.600.000 (sublimite estadual): ICMS/ISS passam a ser recolhidos por fora do DAS, em guia própria.`});
+  if(R.rbt12>3600000 && R.rbt12<=4800000) av.push({t:'aviso',m:`RBT12 acima de R$ 3.600.000 (sublimite estadual): ICMS/ISS passam a ser recolhidos por fora do DAS, em guia própria. O cálculo já soma <b>${fmtBRL.format(R.foraSN)}/mês</b>, pela alíquota informada para o Lucro Presumido; confirme se ela reflete o imposto efetivo, já com os créditos.`});
   const lims=[180000,360000,720000,1800000,3600000];
   for(const L of lims){ if(R.rbt12<=L && R.rbt12>0 && (L-R.rbt12)/L<0.05){ av.push({t:'aviso',m:`RBT12 a menos de 5% de mudar de faixa no Simples (próximo limite ${fmtBRL.format(L)}). Acompanhe para não ser surpreendido pela alíquota efetiva maior.`}); break; } }
   ctx.socios.forEach((s,i)=>{ if(s.pro>0 && s.pro<A.salMin) av.push({t:'aviso',m:`Sócio ${i+1}: pró-labore de ${fmtBRL.format(s.pro)} está abaixo do salário mínimo (${fmtBRL.format(A.salMin)}). O sócio que presta serviço deve receber no mínimo 1 salário mínimo.`}); });
@@ -1381,7 +1393,7 @@ function validar(R,ctx){
   if(temSaudeHosp) av.push({t:'aviso',m:`Equiparação hospitalar (presunção 8%/12%) só é válida para sociedade empresária com estrutura física e serviços conforme as normas da ANVISA (Lei 9.249/95 e jurisprudência). Confirme o enquadramento antes de aplicar.`});
 
   /* ---- INFORMATIVO ---- */
-  if(R.anexoIV) av.push({t:'ok',m:`Anexo IV: a CPP patronal (20% sobre pró-labore + folha) é recolhida por fora do DAS — já está considerada no cálculo.`});
+  if(R.anexoIV) av.push({t:'ok',m:`Anexo IV: a CPP patronal (20% sobre pró-labore + folha) e o RAT (${fmtPct(ctx.ratRate*100)} sobre a folha) são recolhidos por fora do DAS e já estão no cálculo. Confirme o RAT da atividade, ajustado pelo FAP.`});
 
   if(!av.some(a=>a.t==='erro'||a.t==='aviso')) av.unshift({t:'ok',m:'Nenhum limite ou irregularidade crítica identificada nos parâmetros atuais.'});
   const ordem={erro:0,aviso:1,ok:2};
@@ -1512,16 +1524,18 @@ function sumarioExecutivo(R,ctx,fat,av){
 
   /* razões em itens */
   if(!empate){
-    const impSN=R.das+R.issFixoSN, impLP=R.irpj+R.adic+R.csll+R.pisCofins+R.consumo+R.ipi, itens=[];
+    const impSN=R.das+R.issFixoSN+R.foraSN, impLP=R.irpj+R.adic+R.csll+R.pisCofins+R.consumo+R.ipi, itens=[];
     if(vLP){
-      if(impLP<impSN) itens.push({t:`Os tributos da empresa no Lucro Presumido (<b>${fmtBRL.format(impLP)}/mês</b>) ficam abaixo do DAS do Simples (${fmtBRL.format(impSN)}/mês)</b>.`});
+      if(impLP<impSN) itens.push({t:`Os tributos da empresa no Lucro Presumido (<b>${fmtBRL.format(impLP)}/mês</b>) ficam abaixo ${R.foraSN>0?'do DAS somado ao ICMS/ISS pago por fora':'do DAS'} do Simples (${fmtBRL.format(impSN)}/mês)</b>.`});
     } else {
-      if(impSN<impLP) itens.push({t:`Os tributos concentrados no DAS (<b>${fmtBRL.format(impSN)}/mês</b>) ficam abaixo dos federais do Lucro Presumido (<b>${fmtBRL.format(impLP)}/mês).`});
+      if(impSN<impLP) itens.push({t:`${R.foraSN>0?'O DAS somado ao ICMS/ISS pago por fora':'Os tributos concentrados no DAS'} (<b>${fmtBRL.format(impSN)}/mês</b>) ficam abaixo dos federais do Lucro Presumido (<b>${fmtBRL.format(impLP)}/mês).`});
       if(R.patLp>R.patSimples){
         const patPro=R.proTotal*0.20;                 // 20% CPP sobre pró-labore
         const patFolha=ctx.folha*ctx.patCltRate;      // CPP+RAT+Terceiros sobre folha CLT
         const temFolha=ctx.folha>0;
-        if(temFolha){
+        if(R.anexoIV){
+          itens.push({t:`No Anexo IV o Simples também paga encargo patronal por fora do DAS, mas sem Terceiros: <b>${fmtBRL.format(R.patSimples)}/mês</b>, contra <b>${fmtBRL.format(R.patLp)}/mês</b> no Lucro Presumido.`});
+        } else if(temFolha){
           itens.push({t:`O Simples não paga o encargo patronal que pesa no Lucro Presumido: <b>20% de CPP sobre o pró-labore (${fmtBRL.format(patPro)}/mês)</b> e <b>${fmtPct(ctx.patCltRate*100)} de CPP + RAT + Terceiros sobre a folha CLT (${fmtBRL.format(patFolha)}/mês)</b> — economia patronal de <b>${fmtBRL.format(R.patLp)}/mês</b>.`});
         } else {
           itens.push({t:`O Simples não paga o encargo patronal de <b>20% de CPP sobre o pró-labore</b> que pesaria no Lucro Presumido (<b>${fmtBRL.format(R.patLp)}/mês</b>).`});
@@ -1551,7 +1565,7 @@ function corVar(n){ return getComputedStyle(document.documentElement).getPropert
 function desenharAnatomia(R,ctx,fat,saidasSN,saidasLP){
   const host=document.getElementById('anatomia');
   if(fat<=0){ host.innerHTML=''; document.getElementById('anatomiaLeg').innerHTML=''; return; }
-  const impPJ_SN=R.das+R.issFixoSN;
+  const impPJ_SN=R.das+R.issFixoSN+R.foraSN;
   const impPJ_LP=R.irpj+R.adic+R.csll+R.pisCofins+R.consumo+R.ipi;
   const retSoc=R.inssPF+R.irrfPF;
   const custosFolha=ctx.custosOp+ctx.folha+ctx.fgts;
@@ -1679,7 +1693,7 @@ function recalc(){
   document.getElementById('lineIpiLp').style.display=ctx.ehIndustria?'flex':'none';
 
   const R=simular(fat,ctx);
-  const saidasSN=R.das+R.issFixoSN+ctx.custosOp+ctx.folha+ctx.fgts+R.patSimples+R.retPF;
+  const saidasSN=R.das+R.issFixoSN+R.foraSN+ctx.custosOp+ctx.folha+ctx.fgts+R.patSimples+R.retPF;
   const saidasLP=R.irpj+R.adic+R.csll+R.pisCofins+R.consumo+R.ipi+ctx.custosOp+ctx.folha+ctx.fgts+R.patLp+R.retPF;
 
   /* Cards Simples */
@@ -1687,10 +1701,13 @@ function recalc(){
   setTxt('outDas',fmtBRL.format(R.das));
   document.getElementById('lineIssFixoSN').style.display=R.issFixoSN>0?'flex':'none';
   setTxt('outIssFixoSN',fmtBRL.format(R.issFixoSN));
+  document.getElementById('lineForaSN').style.display=R.foraSN>0?'flex':'none';
+  setTxt('foraSNK',(ctx.mista?'ICMS/ISS':ctx.issLabel)+' (fora do DAS)');
+  setTxt('outForaSN',fmtBRL.format(R.foraSN));
   setTxt('outCustoSimples',fmtBRL.format(ctx.custosOp));
   setTxt('outFolhaSimples',fmtBRL.format(ctx.folha+ctx.fgts));
   const patSK=document.getElementById('outPatSimples');
-  if(R.anexoIV){patSK.textContent=fmtBRL.format(R.patSimples);patSK.className='v';document.getElementById('patSimplesK').textContent='Patronal 20% (fora do DAS)';}
+  if(R.anexoIV){patSK.textContent=fmtBRL.format(R.patSimples);patSK.className='v';document.getElementById('patSimplesK').textContent='Patronal: CPP + RAT (fora do DAS)';}
   else{patSK.textContent='Isento';patSK.className='v ok';document.getElementById('patSimplesK').textContent='Encargo Patronal (no DAS)';}
   setTxt('outInssSimples',fmtBRL.format(R.inssPF));
   setTxt('outIrrfSimples',fmtBRL.format(R.irrfPF));
