@@ -40,7 +40,7 @@ function formatCurrency(input) {
     value = value.replace(/\D/g, '');
 
     // Divide por 100 para inserir os centavos
-    value = (parseInt(value) / 100).toFixed(2).toString();
+    value = (parseInt(value || '0', 10) / 100).toFixed(2).toString();
 
     // Substitui ponto por vírgula
     value = value.replace('.', ',');
