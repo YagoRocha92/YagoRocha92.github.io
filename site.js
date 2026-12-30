@@ -46,7 +46,7 @@
       ${submenu("Ferramentas", "vrsFerramentas", FERRAMENTAS, "")}
       <a href="${casa}#sobre">O escritório</a>
       <a href="${casa}#duvidas">Dúvidas</a>
-      <a class="vrs-cli" href="area_cliente.html"${cliente ? ' aria-current="page"' : ""}>${svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.5 3.5-7 8-7s7.4 2.5 8 7"/>')}Área do cliente</a>
+      <a class="vrs-cli" href="area_cliente"${cliente ? ' aria-current="page"' : ""}>${svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.5 3.5-7 8-7s7.4 2.5 8 7"/>')}Área do cliente</a>
       <a class="vrs-cta" href="${ZAP}" target="_blank" rel="noopener">Falar no WhatsApp</a>
     </div>
   </div></div>
@@ -79,7 +79,7 @@
       <a href="${ZAP}?text=${encodeURIComponent(`Olá, VR Moraes! Usei a ferramenta ${atual.nome} e quero falar sobre o resultado.`)}" target="_blank" rel="noopener">Falar no WhatsApp</a></div></div>` : ""}<div class="vrs-foot" role="contentinfo"><div>
       <div><h2>VR Moraes Assessoria Contábil</h2><p>Rua Padre Duarte, 3404, Santa Angelina<br>Araraquara, SP, CEP 14802-205</p></div>
       <div><h2>Ferramentas</h2>${FERRAMENTAS.map(f => `<a href="${f.url}">${f.nome}</a>`).join("")}</div>
-      <div><h2>Contato</h2><a href="area_cliente.html">Área do cliente</a><a href="mailto:atendimento@vrmoraes.com">atendimento@vrmoraes.com</a><a href="tel:+551633314142">(16) 3331-4142</a><a href="${ZAP}" target="_blank" rel="noopener">WhatsApp (16) 99749-3579</a></div>
+      <div><h2>Contato</h2><a href="area_cliente">Área do cliente</a><a href="mailto:atendimento@vrmoraes.com">atendimento@vrmoraes.com</a><a href="tel:+551633314142">(16) 3331-4142</a><a href="${ZAP}" target="_blank" rel="noopener">WhatsApp (16) 99749-3579</a></div>
       <small>© ${new Date().getFullYear()} VR Moraes Assessoria Contábil. Todos os direitos reservados.</small></div></div>`);
   });
 })();
