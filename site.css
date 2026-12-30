@@ -81,7 +81,7 @@
 .vrs-foot p{margin:0}
 .vrs-foot small{grid-column:1/-1;border-top:1px solid rgba(143,203,240,.18);padding-top:18px;font-size:13px}
 
-@media(min-width:901px) and (max-width:1020px){.vrs-links>a,.vrs-drop>button{padding:0 9px}.vrs-links>.vrs-cli{padding:0 14px}.vrs-cli svg{display:none}.vrs-bar .vrs-cta{padding:0 16px}}
+@media(min-width:901px) and (max-width:1020px){.vrs-links>a,.vrs-drop>button{padding:0 8px}.vrs-links>.vrs-cli{padding:0 14px}.vrs-cli svg{display:none}.vrs-bar .vrs-cta{padding:0 16px}}
 @media(max-width:900px){
   .vrs-row{height:62px}
   .vrs-burger{display:grid;place-items:center;width:44px;height:44px;padding:0;margin:0;border:0;border-radius:8px;background:rgba(143,203,240,.13);color:#fff;cursor:pointer}
