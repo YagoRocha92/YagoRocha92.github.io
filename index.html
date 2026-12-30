@@ -44,31 +44,28 @@ section{padding:clamp(56px,8vw,112px) 0}
 .tool.big h3{font-size:34px}.tool.big p{color:#c6d8e8;font-size:17px;max-width:30em}
 .tool.big svg{width:100%;height:auto}
 
-/* Serviços: frases do cliente à esquerda, mensagem do WhatsApp se escrevendo à direita */
-.serv{padding:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:var(--vrs-field)}
-.assuntos{padding:clamp(56px,8vw,104px) clamp(28px,5vw,72px) clamp(56px,8vw,104px) max(20px,calc(50vw - 600px))}
-.guia{margin-top:16px;color:var(--vrs-muted);max-width:32em}
-.serv ul{list-style:none;margin:52px 0 0;padding:0;display:grid;gap:44px}
-.serv li h3{font-size:25px;color:var(--vrs-brand)}
-.serv li p{margin-top:6px;color:var(--vrs-muted)}
-.falas{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.falas button{min-height:48px;padding:10px 20px;border:0;border-radius:20px 20px 20px 5px;background:#fff;color:var(--vrs-ink);font:500 17px/1.35 var(--vrs-text);text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px #b4c3d2;transition:background .15s,color .15s}
-.falas button:hover{box-shadow:inset 0 0 0 2px var(--vrs-blue)}
-.falas [aria-pressed=true]{background:var(--vrs-brand);color:#fff;box-shadow:none}
-.falas [aria-pressed=true]::before{content:"";display:inline-block;width:6px;height:12px;margin:0 11px 1px 3px;border:solid var(--vrs-sky);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
-.recado{background:var(--vrs-brand);color:#fff;padding:clamp(56px,8vw,104px) max(20px,calc(50vw - 600px)) 56px clamp(28px,4vw,56px)}
-.dentro{position:sticky;top:108px}
-.recado h3{font-size:25px}
-.balao{margin:22px 0 0;padding:22px 24px;border-radius:22px 22px 5px 22px;background:#fff;color:var(--vrs-ink);font:400 19px/1.45 var(--vrs-title);min-height:150px}
-.balao ul{margin:12px 0 0;padding:0 0 0 1.1em;list-style:disc;display:block}
-.balao li{margin-top:7px}
-.balao li.nova{animation:chega .28s ease-out}
-@keyframes chega{from{opacity:0;transform:translateX(-14px)}}
-.conta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.enviar{display:flex;align-items:center;justify-content:center;min-height:58px;margin-top:18px;border-radius:12px;background:var(--vrs-sky);color:var(--vrs-night);font-weight:600;font-size:18px;text-decoration:none;transition:background .15s}
-.enviar:hover{background:#fff}
-.recado :focus-visible{outline-color:#fff}
-.nota{margin-top:12px;font-size:15px;color:#c6d8e8}
+/* Serviços: índice à esquerda; o item aberto se liga por uma linha à folha timbrada */
+.serv{background:var(--vrs-night);color:#fff}
+.abre{display:grid;grid-template-columns:1.35fr 1fr;gap:20px 60px;align-items:end;margin-bottom:clamp(36px,4.5vw,60px)}
+.abre p{color:#b9ccde;max-width:32em}
+.indice{--col:46%;list-style:none;margin:0;padding:0;position:relative;min-height:552px}
+.indice>li{width:var(--col)}
+.indice h3{font-size:inherit}
+.indice button{display:flex;align-items:center;gap:22px;width:100%;min-height:69px;padding:0;border:0;background:none;color:#9fb6cc;font:400 clamp(25px,2.5vw,33px)/1.15 var(--vrs-title);text-align:left;white-space:nowrap;cursor:pointer;transition:color .2s}
+.indice button:hover,.indice [aria-expanded=true]{color:#fff}
+.indice button::after{content:"";flex:1;height:2px;background:var(--vrs-sky);transform:scaleX(0);transform-origin:left}
+.indice [aria-expanded=true]::after{transform:none;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.indice :focus-visible{outline-color:var(--vrs-sky)}
+.folha{display:none;position:absolute;top:0;bottom:0;right:0;left:var(--col);padding:clamp(30px,4vw,54px);background:#fff;color:var(--vrs-ink);overflow:hidden;flex-direction:column;align-items:flex-start}
+.indice h3:has([aria-expanded=true])+.folha{display:flex}
+.folha svg{position:absolute;right:-70px;bottom:-40px;width:430px;fill:#e9f0f7}
+.folha>:not(svg){position:relative}
+.diz{font:400 clamp(22px,2.1vw,28px)/1.34 var(--vrs-title);max-width:22em;text-wrap:pretty}
+.folha h4{margin:36px 0 0;font:600 16px/1.4 var(--vrs-text);color:var(--vrs-brand)}
+.folha ul{margin:12px 0 32px;padding:0;list-style:none;display:grid;gap:10px;color:#33465b}
+.folha a{margin-top:auto;display:inline-flex;align-items:center;min-height:56px;padding:14px 26px;border-radius:4px;background:var(--vrs-brand);color:#fff;font-weight:600;font-size:16px;line-height:1.3;text-decoration:none;transition:background .15s}
+.folha a:hover{background:var(--vrs-mid)}
+.folha a:focus-visible{outline-color:var(--vrs-blue)}
 
 .about{background:var(--vrs-blue);background:linear-gradient(100deg,#1a5480,#256a99);color:#fff}
 .about .wrap{display:grid;grid-template-columns:.8fr 1.4fr;gap:clamp(28px,6vw,90px)}
@@ -92,15 +89,14 @@ dd a{text-decoration:none}dd a:hover{text-decoration:underline;text-underline-of
   .acts a{flex:1 1 100%;justify-content:center}
 }
 @media(max-width:900px){
-  .serv{display:block}
-  .assuntos{padding:56px 20px 44px}
-  .recado{position:sticky;bottom:0;z-index:5;padding:12px 20px calc(14px + env(safe-area-inset-bottom,0px))}
-  .dentro{position:static}
-  .recado h3,.balao,.nota{display:none}
-  .conta{position:static;width:auto;height:auto;clip-path:none;font-size:15px;color:#c6d8e8}
-  .enviar{margin-top:8px;min-height:52px}
+  .abre{grid-template-columns:1fr}
+  .indice{min-height:0;--col:100%}
+  .indice button{min-height:62px;white-space:normal}
+  .folha{position:relative;left:0;padding:28px 22px 24px;margin:4px 0 18px}
+  .folha svg{display:none}
+  .folha a{width:100%;justify-content:center;text-align:center}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -154,29 +150,75 @@ dd a{text-decoration:none}dd a:hover{text-decoration:underline;text-underline-of
     </div>
   </div></section>
 
-  <section class="serv" id="servicos">
-    <div class="assuntos">
-      <h2>O que você precisa resolver?</h2>
-      <p class="guia">Toque nas frases que combinam com a sua empresa. A mensagem fica pronta para enviar.</p>
-      <ul>
-      <li><h3>Planejamento fiscal</h3><p>Estudamos sua empresa para você pagar menos imposto dentro da lei.</p>
-        <div class="falas"><button type="button" aria-pressed="false">Acho que pago imposto demais</button><button type="button" aria-pressed="false">Não sei se o Simples é o melhor para mim</button></div></li>
-      <li><h3>Departamento pessoal</h3><p>Cuidamos de admissão, demissão, folha de pagamento e benefícios.</p>
-        <div class="falas"><button type="button" aria-pressed="false">Vou contratar um funcionário</button><button type="button" aria-pressed="false">Preciso demitir um funcionário</button><button type="button" aria-pressed="false">Quero passar a folha para vocês</button></div></li>
-      <li><h3>Gestão financeira</h3><p>Ajudamos a planejar, organizar e acompanhar o dinheiro da empresa.</p>
-        <div class="falas"><button type="button" aria-pressed="false">Não sei para onde vai o dinheiro</button><button type="button" aria-pressed="false">Quero planejar os próximos meses</button></div></li>
-      <li><h3>Consultoria contábil</h3><p>Mantemos a empresa em dia com as normas fiscais e os processos em ordem.</p>
-        <div class="falas"><button type="button" aria-pressed="false">Quero saber se minha empresa está em dia</button><button type="button" aria-pressed="false">Quero trocar de contador</button></div></li>
-      </ul>
-    </div>
-    <div class="recado"><div class="dentro">
-      <h3>Sua mensagem</h3>
-      <div class="balao" id="recadoTexto"><p>Olá, VR Moraes! Tenho uma empresa e queria conversar sobre a contabilidade.</p></div>
-      <p class="conta" id="recadoConta" role="status">Nenhuma frase escolhida</p>
-      <a class="enviar" id="recadoLink" href="https://wa.me/5516997493579?text=Ol%C3%A1%2C%20VR%20Moraes%21%20Tenho%20uma%20empresa%20e%20queria%20conversar%20sobre%20a%20contabilidade." target="_blank" rel="noopener">Enviar no WhatsApp</a>
-      <p class="nota">Você pode mudar o texto antes de enviar.</p>
-    </div></div>
-  </section>
+  <section class="serv" id="servicos"><div class="wrap">
+    <div class="abre"><h2>Nossos serviços</h2><p>Escolha um assunto para ver como trabalhamos e em que situações podemos ajudar.</p></div>
+    <ul class="indice">
+      <li><h3><button type="button" id="sb0" aria-expanded="true" aria-controls="sf0">Abertura de empresa</button></h3>
+        <div class="folha" id="sf0" role="region" aria-labelledby="sb0">
+          <svg viewBox="0 0 822 515" aria-hidden="true"><use href="#v"/><use href="#r"/></svg>
+          <p class="diz">Abrimos sua empresa e cuidamos do contrato social, das alterações e do encerramento.</p>
+          <h4>Quando nos chamar</h4>
+          <ul><li>Você vai começar um negócio e precisa de CNPJ</li><li>Um sócio vai entrar ou sair</li><li>A empresa mudou de endereço ou de atividade</li></ul>
+          <a href="https://wa.me/5516997493579?text=Ol%C3%A1%2C%20VR%20Moraes%21%20Gostaria%20de%20falar%20sobre%20abertura%20de%20empresa." target="_blank" rel="noopener">Falar sobre abertura de empresa no WhatsApp</a>
+        </div></li>
+      <li><h3><button type="button" id="sb1" aria-expanded="false" aria-controls="sf1">Consultoria contábil</button></h3>
+        <div class="folha" id="sf1" role="region" aria-labelledby="sb1">
+          <svg viewBox="0 0 822 515" aria-hidden="true"><use href="#v"/><use href="#r"/></svg>
+          <p class="diz">Mantemos sua empresa em conformidade com as normas fiscais e os processos financeiros em ordem.</p>
+          <h4>Quando nos chamar</h4>
+          <ul><li>Você quer trocar de contador</li><li>Falta clareza sobre as obrigações da empresa</li><li>Você quer decidir com base em números confiáveis</li></ul>
+          <a href="https://wa.me/5516997493579?text=Ol%C3%A1%2C%20VR%20Moraes%21%20Gostaria%20de%20falar%20sobre%20consultoria%20cont%C3%A1bil." target="_blank" rel="noopener">Falar sobre consultoria contábil no WhatsApp</a>
+        </div></li>
+      <li><h3><button type="button" id="sb2" aria-expanded="false" aria-controls="sf2">Planejamento fiscal</button></h3>
+        <div class="folha" id="sf2" role="region" aria-labelledby="sb2">
+          <svg viewBox="0 0 822 515" aria-hidden="true"><use href="#v"/><use href="#r"/></svg>
+          <p class="diz">Estudamos sua empresa para reduzir a carga tributária de forma legal e estratégica.</p>
+          <h4>Quando nos chamar</h4>
+          <ul><li>Você acha que paga imposto demais</li><li>Há dúvida entre Simples Nacional e Lucro Presumido</li><li>O faturamento cresceu ou vai crescer</li></ul>
+          <a href="https://wa.me/5516997493579?text=Ol%C3%A1%2C%20VR%20Moraes%21%20Gostaria%20de%20falar%20sobre%20planejamento%20fiscal." target="_blank" rel="noopener">Falar sobre planejamento fiscal no WhatsApp</a>
+        </div></li>
+      <li><h3><button type="button" id="sb3" aria-expanded="false" aria-controls="sf3">Departamento pessoal</button></h3>
+        <div class="folha" id="sf3" role="region" aria-labelledby="sb3">
+          <svg viewBox="0 0 822 515" aria-hidden="true"><use href="#v"/><use href="#r"/></svg>
+          <p class="diz">Cuidamos de admissões, demissões, folha de pagamento e benefícios da sua equipe.</p>
+          <h4>Quando nos chamar</h4>
+          <ul><li>Você vai contratar um funcionário</li><li>É preciso fazer uma demissão</li><li>A folha de pagamento toma tempo demais</li></ul>
+          <a href="https://wa.me/5516997493579?text=Ol%C3%A1%2C%20VR%20Moraes%21%20Gostaria%20de%20falar%20sobre%20departamento%20pessoal." target="_blank" rel="noopener">Falar sobre departamento pessoal no WhatsApp</a>
+        </div></li>
+      <li><h3><button type="button" id="sb4" aria-expanded="false" aria-controls="sf4">Gestão financeira</button></h3>
+        <div class="folha" id="sf4" role="region" aria-labelledby="sb4">
+          <svg viewBox="0 0 822 515" aria-hidden="true"><use href="#v"/><use href="#r"/></svg>
+          <p class="diz">Ajudamos a planejar, organizar e acompanhar as finanças, com mais controle sobre seus recursos.</p>
+          <h4>Quando nos chamar</h4>
+          <ul><li>A empresa vende, mas o dinheiro não aparece</li><li>As contas da empresa e as pessoais se misturam</li><li>Você quer planejar os próximos meses</li></ul>
+          <a href="https://wa.me/5516997493579?text=Ol%C3%A1%2C%20VR%20Moraes%21%20Gostaria%20de%20falar%20sobre%20gest%C3%A3o%20financeira." target="_blank" rel="noopener">Falar sobre gestão financeira no WhatsApp</a>
+        </div></li>
+      <li><h3><button type="button" id="sb5" aria-expanded="false" aria-controls="sf5">Regularização</button></h3>
+        <div class="folha" id="sf5" role="region" aria-labelledby="sb5">
+          <svg viewBox="0 0 822 515" aria-hidden="true"><use href="#v"/><use href="#r"/></svg>
+          <p class="diz">Colocamos em dia declarações atrasadas e pendências da empresa com a Receita Federal.</p>
+          <h4>Quando nos chamar</h4>
+          <ul><li>Você recebeu um aviso da Receita</li><li>Há declarações que não foram entregues</li><li>A empresa ficou parada e sem acompanhamento</li></ul>
+          <a href="https://wa.me/5516997493579?text=Ol%C3%A1%2C%20VR%20Moraes%21%20Gostaria%20de%20falar%20sobre%20regulariza%C3%A7%C3%A3o%20de%20pend%C3%AAncias." target="_blank" rel="noopener">Falar sobre regularização de pendências no WhatsApp</a>
+        </div></li>
+      <li><h3><button type="button" id="sb6" aria-expanded="false" aria-controls="sf6">Imposto de Renda</button></h3>
+        <div class="folha" id="sf6" role="region" aria-labelledby="sb6">
+          <svg viewBox="0 0 822 515" aria-hidden="true"><use href="#v"/><use href="#r"/></svg>
+          <p class="diz">Preparamos e enviamos a declaração de Imposto de Renda da pessoa física.</p>
+          <h4>Quando nos chamar</h4>
+          <ul><li>Você é sócio e recebe pró-labore ou lucros</li><li>Comprou ou vendeu imóvel ou veículo no ano</li><li>Tem dúvida se precisa declarar</li></ul>
+          <a href="https://wa.me/5516997493579?text=Ol%C3%A1%2C%20VR%20Moraes%21%20Gostaria%20de%20falar%20sobre%20Imposto%20de%20Renda." target="_blank" rel="noopener">Falar sobre Imposto de Renda no WhatsApp</a>
+        </div></li>
+      <li><h3><button type="button" id="sb7" aria-expanded="false" aria-controls="sf7">Atendimento a MEI</button></h3>
+        <div class="folha" id="sf7" role="region" aria-labelledby="sb7">
+          <svg viewBox="0 0 822 515" aria-hidden="true"><use href="#v"/><use href="#r"/></svg>
+          <p class="diz">Orientamos o microempreendedor e fazemos a mudança para microempresa quando chega a hora.</p>
+          <h4>Quando nos chamar</h4>
+          <ul><li>Seu faturamento está perto do limite do MEI</li><li>Você precisa contratar mais de um funcionário</li><li>Há dúvida sobre as obrigações do MEI</li></ul>
+          <a href="https://wa.me/5516997493579?text=Ol%C3%A1%2C%20VR%20Moraes%21%20Gostaria%20de%20falar%20sobre%20MEI." target="_blank" rel="noopener">Falar sobre MEI no WhatsApp</a>
+        </div></li>
+    </ul>
+  </div></section>
 
   <section class="about" id="sobre"><div class="wrap">
     <h2>Sobre nós</h2>
@@ -194,26 +236,15 @@ dd a{text-decoration:none}dd a:hover{text-decoration:underline;text-underline-of
   </div></section>
 </main>
 <script>
-{ /* Serviços: monta a mensagem do WhatsApp com as frases escolhidas */
-  const INICIO = "Olá, VR Moraes! Tenho uma empresa e queria ";
-  const texto = document.getElementById("recadoTexto"), conta = document.getElementById("recadoConta"), link = document.getElementById("recadoLink");
-  const falas = [...document.querySelectorAll(".falas button")], escolhidas = [];
-  const montar = nova => {
-    const abre = INICIO + (escolhidas.length ? "ajuda com isto:" : "conversar sobre a contabilidade.");
-    const p = document.createElement("p"), ul = document.createElement("ul");
-    p.textContent = abre;
-    escolhidas.forEach(f => { const li = document.createElement("li"); li.textContent = f; if (f === nova) li.className = "nova"; ul.append(li); });
-    texto.replaceChildren(p, ...(escolhidas.length ? [ul] : []));
-    const n = escolhidas.length;
-    conta.textContent = n === 0 ? "Nenhuma frase escolhida" : n === 1 ? "1 frase na sua mensagem" : n + " frases na sua mensagem";
-    link.href = "https://wa.me/5516997493579?text=" + encodeURIComponent([abre, ...escolhidas.map(f => "- " + f)].join("\n"));
-  };
-  falas.forEach(b => b.addEventListener("click", () => {
-    const f = b.textContent, i = escolhidas.indexOf(f);
-    if (i < 0) escolhidas.push(f); else escolhidas.splice(i, 1);
-    b.setAttribute("aria-pressed", i < 0);
-    montar(i < 0 ? f : null);
+{ /* Serviços: abre um assunto por vez; no celular, tocar de novo fecha */
+  const botoes = [...document.querySelectorAll(".indice button")], celular = matchMedia("(max-width:900px)");
+  const abrir = b => botoes.forEach(x => x.setAttribute("aria-expanded", x === b));
+  botoes.forEach(b => b.addEventListener("click", () => {
+    const aberto = b.getAttribute("aria-expanded") === "true";
+    abrir(aberto && celular.matches ? null : b);
+    if (celular.matches && b.getBoundingClientRect().top < 70) b.scrollIntoView({ block: "start" });
   }));
+  celular.addEventListener("change", e => { if (!e.matches && !botoes.some(b => b.getAttribute("aria-expanded") === "true")) abrir(botoes[0]); });
 }
 </script>
 </body>
