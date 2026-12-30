@@ -1,42 +1,48 @@
 /* Visual do cartão de ponto (.pg-ponto) e do simulador (.pg-sim).
    Carregado só para TELA (media="screen"): os PDFs/impressões seguem o CSS de cada página. */
 
-html{scroll-padding-top:84px}
+html{scroll-padding-top:92px}
 /* ================= Cartão de ponto ================= */
 .pg-ponto{
   --ui:var(--vrs-text); --mono:var(--vrs-text);
   --mesa:#eef3f8; --papel:#fff; --papel-sombra:#e6edf4; --pauta:#ccd7e2; --lapis:#4d5f75; --grafite:#1c2b3d;
-  --foco:#2f81b7; --raio:16px;
+  --foco:#1666ac; --raio:24px; --tinta:#1666ac; --tinta-escura:#0f3f73; --tinta-media:#2f81b7;
   background:var(--vrs-field); font-size:14px; padding-bottom:0; font-variant-numeric:tabular-nums;
 }
-.pg-ponto>header{background:var(--vrs-night);border:0;padding:18px 0 84px}
+.pg-ponto>header{background:none;border:0;padding:22px 0 88px}
 .pg-ponto .wrap{padding:0 20px}
 .pg-ponto>header .selo{display:none}
-.pg-ponto>header h1{font:500 clamp(30px,4vw,44px)/1.12 var(--vrs-title);letter-spacing:0}
+.pg-ponto>header h1{font:300 clamp(34px,4.4vw,54px)/1.1 var(--vrs-title);letter-spacing:-.02em}
+.pg-ponto>header h1 b,.pg-sim .brand h1 b{font-weight:700}
 .pg-ponto>header .sub{font-size:16px;line-height:1.55;color:#c6d8e8;margin-top:10px}
 .pg-ponto>header .sub kbd{font-size:13px;padding:1px 7px;border-radius:5px}
 .pg-ponto main{margin-top:-56px;padding-bottom:56px}
-.pg-ponto .painel{padding:24px;box-shadow:0 1px 2px rgba(15,28,46,.08);margin-bottom:20px}
+.pg-ponto .painel{padding:26px;box-shadow:0 10px 34px rgba(10,35,71,.08);margin-bottom:20px}
 .pg-ponto .layout-topo{gap:20px}
 .pg-ponto .col-a,.pg-ponto .col-b{margin-bottom:20px}
 .pg-ponto .col-a,.pg-ponto .col-b{flex:1 1 100%;min-width:0}
 @media(min-width:1100px){.pg-ponto .col-a{flex:1.6 1 0}.pg-ponto .col-b{flex:1 1 0}}
 .pg-ponto #corpoGradeSemanal input{padding:0 3px;font-size:12.5px;width:100%}
 .pg-ponto #corpoGradeSemanal td:first-child{white-space:nowrap}
-.pg-ponto #selColab{min-height:42px;padding:0 10px;border:1px solid var(--pauta);border-radius:9px;background:#fff;color:inherit;font:500 14px var(--vrs-text)}
-.pg-ponto .painel h2{font:500 20px/1.25 var(--vrs-title);text-transform:none;letter-spacing:0;border:0;padding:0;margin-bottom:16px}
-.pg-ponto .painel h2 .num{font:600 13px/1 var(--vrs-text);background:var(--vrs-field);color:var(--vrs-brand);padding:7px 9px;border-radius:7px}
-.pg-ponto .subsecao-titulo{font:600 14px/1.3 var(--vrs-text);text-transform:none;letter-spacing:0;color:var(--vrs-brand);margin:22px 0 10px}
+.pg-ponto #corpoGradeSemanal td:nth-child(2){min-width:52px}
+.pg-ponto #corpoGradeSemanal input[type=text]{padding:0;text-align:center}
+.pg-ponto #selColab{min-height:42px;padding:0 14px;border:1px solid var(--pauta);border-radius:21px;background:#fff;color:inherit;font:500 14px var(--vrs-text)}
+.pg-ponto .painel h2{color:var(--vrs-funda);font:600 23px/1.25 var(--vrs-title);text-transform:none;letter-spacing:0;border:0;padding:0;margin-bottom:16px}
+.pg-ponto .painel h2 .num{font:600 13px/1 var(--vrs-text);background:#e2f0fb;color:var(--vrs-viva);padding:8px 11px;border-radius:12px}
+.pg-ponto .subsecao-titulo{font:600 14px/1.3 var(--vrs-text);text-transform:none;letter-spacing:0;color:var(--vrs-funda);margin:22px 0 10px}
 .pg-ponto .subsecao-titulo:first-of-type{margin-top:0}
 .pg-ponto .campo label,.pg-ponto .res .rotulo,.pg-ponto .dsr-destaque .rotulo{font-size:13px;font-weight:500;text-transform:none;letter-spacing:0}
-.pg-ponto .campo input,.pg-ponto .campo select{height:42px;font-size:14px;padding:0 10px;border-radius:9px}
+.pg-ponto .campo input,.pg-ponto .campo select{height:46px;font-size:14px;padding:0 12px;border-radius:12px;background-color:#f6fafd}
 .pg-ponto td input[type=time],.pg-ponto td input[type=text],.pg-ponto td select{border-radius:7px;min-height:32px;font-size:13px}
 .pg-ponto .grid,.pg-ponto .grade-eventos{gap:12px}
+.pg-ponto .campo input[type=month],.pg-ponto .campo input[type=date]{padding:0 8px;font-size:13px}
+.pg-ponto .campo:has(>input[type=month]){flex:1 0 164px}
+.pg-ponto .campo:has(>input[type=date]){flex:1.3 0 122px}
 .pg-ponto .hint{font-size:13px;line-height:1.5}
 .pg-ponto .alerta-legal{font-size:13px;border-radius:10px;border-left-width:1px;padding:12px 14px}
-.pg-ponto .bloco-excecao{border-radius:10px;padding:13px 14px;margin-bottom:9px}
+.pg-ponto .bloco-excecao{border-radius:16px;padding:13px 14px;margin-bottom:9px}
 .pg-ponto .bloco-excecao .cabecalho-excecao label{font-size:14px;font-weight:600}
-.pg-ponto .bloco-excecao .cabecalho-excecao input[type=checkbox],.pg-ponto input[type=checkbox]{width:18px;height:18px;accent-color:var(--vrs-brand)}
+.pg-ponto .bloco-excecao .cabecalho-excecao input[type=checkbox],.pg-ponto input[type=checkbox]{width:18px;height:18px;accent-color:var(--vrs-viva)}
 .pg-ponto .bloco-excecao .selo-status{font-size:12px;text-transform:none;letter-spacing:0;border-radius:99px;padding:4px 10px;font-weight:600}
 .pg-ponto .chip{font-size:13px;border-radius:99px;padding:5px 12px;letter-spacing:0}
 .pg-ponto .chip b{font-size:14px}
@@ -44,25 +50,26 @@ html{scroll-padding-top:84px}
 .pg-ponto td.cel-dia::before{display:none}
 .pg-ponto td.cel-dia{padding-left:12px}
 .pg-ponto td.cel-dia .dnum{font-size:14px}.pg-ponto td.cel-dia .dsem{font-size:13px;text-transform:none;letter-spacing:0}
-.pg-ponto main button:not(.btn-linha),.pg-ponto #regua button,.pg-ponto #modalImpressao button{font-size:14px;font-weight:600;letter-spacing:0;min-height:42px;padding:0 18px;border-radius:9px;box-shadow:none}
-.pg-ponto button.primario{border-color:var(--vrs-brand)}
-.pg-ponto button.primario:hover{background:var(--vrs-mid)}
+.pg-ponto main button:not(.btn-linha),.pg-ponto #regua button,.pg-ponto #modalImpressao button{font-size:14px;font-weight:600;letter-spacing:0;min-height:44px;padding:0 20px;border-radius:22px;box-shadow:none}
+.pg-ponto button.primario{border-color:var(--vrs-viva)}
+.pg-ponto button.primario:hover{background:var(--vrs-funda)}
 .pg-ponto button.exportar{border-color:transparent}
-.pg-ponto #regua{background:var(--vrs-night);border-top:1px solid rgba(143,203,240,.25);box-shadow:0 -10px 30px rgba(4,14,28,.22);padding:12px 0}
+.pg-ponto #regua{background:#0a2347;border-top:1px solid rgba(143,203,240,.25);box-shadow:0 -10px 30px rgba(4,14,28,.22);padding:12px 0}
 .pg-ponto #regua .titulo-regua{font:500 14px/1.3 var(--vrs-title);text-transform:none;letter-spacing:0;color:#c6d8e8}
 .pg-ponto .r-item .r-lbl{font-size:12px;font-weight:500;text-transform:none;letter-spacing:0;color:#a9c0d6}
 .pg-ponto .r-item .r-val{font:500 18px/1.25 var(--vrs-title)}
 .pg-ponto #regua .r-acao{flex-wrap:wrap}
-.pg-ponto #regua button.primario{background:var(--vrs-blue);border-color:var(--vrs-blue)}
+.pg-ponto #regua button.primario{background:var(--vrs-ouro);border-color:var(--vrs-ouro);color:var(--vrs-night)}
+.pg-ponto #regua button.primario:hover{background:#ffd56e}
 .pg-ponto #regua button:not(.primario):not(.exportar){background:none;color:#fff;border-color:rgba(143,203,240,.5)}
 .pg-ponto #regua button:not(.primario):not(.exportar):hover{background:rgba(143,203,240,.16)}
-.pg-ponto .res .valor{font:500 24px/1.2 var(--vrs-title)}
+.pg-ponto .res .valor{font:600 24px/1.2 var(--vrs-title)}
 .pg-ponto .res .sub{font-size:13px}
 .pg-ponto .grupo-titulo{font:600 15px/1.3 var(--vrs-text);text-transform:none;letter-spacing:0}
-.pg-ponto .dsr-destaque .valor{font:500 30px/1.2 var(--vrs-title)}
+.pg-ponto .dsr-destaque .valor{font:700 32px/1.2 var(--vrs-title)}
 .pg-ponto .dsr-destaque .formula{font-size:13px}
 .pg-ponto .vrs-foot{padding-bottom:140px}
-.pg-ponto #modalImpressao .caixa{border-radius:16px;padding:24px}
+.pg-ponto #modalImpressao .caixa{border-radius:24px;padding:24px}
 .pg-ponto #modalImpressao h3{font:500 20px/1.3 var(--vrs-title)}
 @media(max-width:760px){
   .pg-ponto .painel{padding:18px 14px}
@@ -73,26 +80,36 @@ html{scroll-padding-top:84px}
 }
 
 /* ================= Simulador tributário ================= */
-.pg-sim{--font-num:var(--vrs-title);--radius:16px;--radius-sm:10px;--maxw:1240px;font-variant-numeric:tabular-nums}
-:root:not([data-theme=dark]) .pg-sim{--bg:#eef3f8}
-.pg-sim{overflow-x:clip}
+/* No celular os balões de ajuda saíam da tela: abrem fixos no rodapé */
+@media(max-width:640px){.pg-sim .tip::after,.pg-sim .tip.tip-l::after{position:fixed;left:16px;right:16px;bottom:16px;width:auto;transform:none;font-size:14px}}
+.pg-sim{--font-num:var(--vrs-title);--radius:24px;--radius-sm:12px;--maxw:1240px;font-variant-numeric:tabular-nums}
+:root:not([data-theme=dark]) .pg-sim{--bg:#eef3f8;--primary:#1666ac;--primary-strong:#0f3f73;--primary-soft:#e2f0fb;--shadow-sm:0 10px 34px rgba(10,35,71,.08)}
 .pg-sim .shell{padding:0 20px 72px}
-.pg-sim .topbar{position:relative;z-index:0;padding:18px 0 88px;margin-bottom:-56px;color:#fff;align-items:flex-end}
-.pg-sim .topbar::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--vrs-night)}
+.pg-sim .topbar{position:relative;z-index:0;padding:22px 0 92px;margin-bottom:-56px;color:#fff;align-items:flex-end}
 .pg-sim .shell>.tabpane,.pg-sim .shell>.tabnav{position:relative}
 .pg-sim .brand .mark{display:none}
-.pg-sim .brand h1{font:500 clamp(30px,4vw,44px)/1.12 var(--vrs-title);letter-spacing:0}
+.pg-sim .brand h1{font:300 clamp(34px,4.4vw,54px)/1.1 var(--vrs-title);letter-spacing:-.02em}
 .pg-sim .brand p{font-size:16px;color:#c6d8e8;margin-top:10px}
-.pg-sim .topbar .btn,.pg-sim .topbar .year-pick{background:none;color:#fff;border-color:rgba(143,203,240,.5);border-radius:10px;min-height:44px;font-size:14px}
+.pg-sim .topbar .btn,.pg-sim .topbar .year-pick{background:none;color:#fff;border-color:rgba(255,255,255,.6);border-radius:22px;min-height:44px;font-size:14px}
 .pg-sim .topbar .btn:hover{background:rgba(143,203,240,.16);color:#fff}
 .pg-sim .topbar .year-pick select{color:#fff;font-size:15px}
 .pg-sim .topbar .year-pick select option{color:#0f1c2e}
-.pg-sim .card{padding:24px}
-.pg-sim .card-title{font:500 19px/1.3 var(--vrs-title);text-transform:none;letter-spacing:0;color:var(--text)}
+.pg-sim .card{padding:26px}
+.pg-sim .card-title{font:600 22px/1.3 var(--vrs-title);text-transform:none;letter-spacing:0;color:var(--text)}
+:root:not([data-theme=dark]) .pg-sim .card-title{color:var(--vrs-funda)}
 .pg-sim .card-title .dot{display:none}
 .pg-sim .card-header{border-bottom:0;padding-bottom:0}
 .pg-sim .ident .card-title{margin-bottom:14px}
 .pg-sim .shell .card{border-left:1px solid var(--border)!important}
 .pg-sim .exec-label{text-transform:none;letter-spacing:0;font-size:15px;font-weight:500}
-.pg-sim .exec-regime{font-family:var(--vrs-title);font-weight:500}
-.pg-sim .btn-primary{border-radius:10px}
+.pg-sim .exec-regime{font:700 clamp(32px,3.6vw,44px)/1.1 var(--vrs-title)}
+.pg-sim .exec-col{border-radius:18px;padding:16px 18px}
+.pg-sim .exec-col.win{padding:15px 17px}
+.pg-sim .exec-col-n{font-size:28px;font-weight:700}
+.pg-sim .exec-bar{height:14px}
+.pg-sim .exec-bar span{background:#a9d3f2}
+.pg-sim .exec-col.win .exec-bar span{background:var(--vrs-ouro)}
+.pg-sim .exec-col-win{text-transform:none;letter-spacing:0;font-size:14px}
+.pg-sim .exec-why-h{text-transform:none;letter-spacing:0;font-size:15px}
+.pg-sim .btn-primary{border-radius:24px}
+.pg-sim .btn{font-family:var(--vrs-text)}
