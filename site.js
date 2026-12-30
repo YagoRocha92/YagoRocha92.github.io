@@ -32,7 +32,11 @@
         <div class="vrs-panel" id="${id}">${itens.map(f => `<a href="${base}${f.url}"${marca(f)}>${svg(f.icone)}<b>${f.nome}</b><span>${f.desc}</span></a>`).join("")}</div>
       </div>`;
 
+  if (atual) document.body.classList.add("vrs-ferr");
+  const MARCA = LOGO.replace(/ fill="[^"]*"/g, "");
+
   document.currentScript.insertAdjacentHTML("afterend", `
+  ${atual ? `<div class="vrs-fundo" aria-hidden="true">${MARCA}</div>` : ""}
   <div class="vrs-bar" role="banner"><div class="vrs-row">
     <a class="vrs-logo" href="index.html" aria-label="VR Moraes, página inicial">${LOGO}VR Moraes</a>
     <button type="button" class="vrs-burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="vrsLinks">${svg('<path d="M4 7h16M4 12h16M4 17h16"/>')}</button>
@@ -63,14 +67,14 @@
     const foco = bar.classList.contains("vrs-menu") ? burger : dono && dono.firstElementChild;
     abrirDrop(null); abrirMenu(false); if (foco) foco.focus();
   });
-  /* Na página inicial o menu começa transparente sobre a abertura e fica branco ao rolar */
-  if (document.body.classList.contains("vrs-casa")) {
-    const rolar = () => bar.classList.toggle("vrs-solto", scrollY > 24);
-    addEventListener("scroll", rolar, { passive: true }); rolar();
-  }
+  /* O menu começa transparente sobre a abertura e fica branco ao rolar */
+  const rolar = () => bar.classList.toggle("vrs-solto", scrollY > 24);
+  addEventListener("scroll", rolar, { passive: true }); rolar();
 
   document.addEventListener("DOMContentLoaded", () => {
-    document.body.insertAdjacentHTML("beforeend", `<div class="vrs-foot" role="contentinfo"><div>
+    document.body.insertAdjacentHTML("beforeend", `${atual ? `<div class="vrs-fim" role="complementary" aria-label="Falar com o escritório">${MARCA}<div>
+      <div><h2>Ficou com dúvida no resultado? <b>Converse com a gente.</b></h2><p>A mensagem já abre com o nome da ferramenta.</p></div>
+      <a href="${ZAP}?text=${encodeURIComponent(`Olá, VR Moraes! Usei a ferramenta ${atual.nome} e quero falar sobre o resultado.`)}" target="_blank" rel="noopener">Falar no WhatsApp</a></div></div>` : ""}<div class="vrs-foot" role="contentinfo"><div>
       <div><h2>VR Moraes Assessoria Contábil</h2><p>Rua Padre Duarte, 3404, Santa Angelina<br>Araraquara, SP, CEP 14802-205</p></div>
       <div><h2>Ferramentas</h2>${FERRAMENTAS.map(f => `<a href="${f.url}">${f.nome}</a>`).join("")}</div>
       <div><h2>Contato</h2><a href="mailto:atendimento@vrmoraes.com">atendimento@vrmoraes.com</a><a href="tel:+551633314142">(16) 3331-4142</a><a href="${ZAP}" target="_blank" rel="noopener">WhatsApp (16) 99749-3579</a></div>
