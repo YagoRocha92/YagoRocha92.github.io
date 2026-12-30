@@ -254,19 +254,60 @@
   .rt-anos-wrap{margin-top:0}
   .rt-simples-aviso{background:var(--warning-soft);border-left:3px solid var(--warning);color:var(--warning);padding:10px 12px;border-radius:8px;font-size:.78rem;line-height:1.5;margin-bottom:10px}
   .rt-simples-aviso b{color:var(--warning)}
-  #rtProjBody.rt-dim{opacity:.45;filter:grayscale(.35);pointer-events:none;transition:opacity .2s}
-  .rt-anos .rt-delta{font-family:var(--font-num);font-weight:600;font-size:.78rem;white-space:nowrap}
-  .rt-anos .rt-down{color:var(--success-strong)}
-  .rt-anos .rt-up{color:var(--danger)}
-  .rt-anos .rt-eq{color:var(--text-muted)}
-  .rt-anos-h{font-size:.82rem;font-weight:700;color:var(--cbs);margin-bottom:8px}
-  .rt-anos td,.rt-anos th{font-size:.78rem;white-space:nowrap}
-  .rt-anos .rt-hoje{color:var(--text-soft);font-style:italic}
-  .rt-anos .leg-cell{cursor:help;border-bottom:1px dotted var(--text-muted);text-underline-offset:2px}
-  .rt-anos .leg-cell:hover{background:var(--surface-3)}
-  .rt-bar{position:relative;background:var(--surface-3);border-radius:5px;height:20px;min-width:120px;overflow:hidden}
-  .rt-bar span{position:absolute;left:0;top:0;bottom:0;background:var(--cbs);opacity:.55;border-radius:5px}
-  .rt-bar em{position:relative;z-index:1;font-style:normal;font-size:.72rem;font-weight:600;color:var(--text);padding:0 7px;line-height:20px;white-space:nowrap}
+  .rt-proj h3,.rt-h{font-family:var(--font-num);font-size:1.15rem;font-weight:600;margin:0;color:var(--text)}
+  .rt-h{margin:26px 0 12px}
+  .rt-proj{--s-pc:#a0702f;--s-ii:#d99a3d;--s-cbs:#1666ac;--s-ibs:#4fa3e0}
+  :root[data-theme="dark"] .rt-proj{--s-pc:#b4562c;--s-ii:#cc8f2e;--s-cbs:#2b6fc2;--s-ibs:#45a5dc}
+  .s-pc{background:var(--s-pc)}.s-ii{background:var(--s-ii)}.s-cbs{background:var(--s-cbs)}.s-ibs{background:var(--s-ibs)}
+  .rt-proj-top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+  .rt-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--text-muted)}
+  .rt-leg span{display:inline-flex;align-items:center;gap:7px}
+  .rt-leg i{width:12px;height:12px;border-radius:3px}
+  .rt-resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 18px}
+  .rt-resumo>div{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+  .rt-resumo span{display:block;font-size:.84rem;color:var(--text-muted)}
+  .rt-resumo strong{display:block;font-family:var(--font-num);font-size:1.5rem;font-weight:700;line-height:1.25;color:var(--text)}
+  .rt-resumo .rt-dif{text-align:left;font-weight:600}.rt-resumo .rt-up{color:var(--danger)}.rt-resumo .rt-down{color:var(--success-strong)}
+  .rt-lin{display:grid;grid-template-columns:86px minmax(0,1fr) 112px 122px;gap:0 14px;align-items:center;width:100%;min-height:46px;padding:6px 12px;border:0;border-radius:12px;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+  div.rt-lin{cursor:default}
+  button.rt-lin:hover{background:var(--surface-2)}
+  .rt-lin[aria-pressed=true]{background:var(--primary-soft)}
+  .rt-lin:focus-visible{outline:3px solid var(--primary);outline-offset:-2px}
+  .rt-lin>b{font-family:var(--font-num);font-size:1.02rem;font-weight:600;line-height:1.15}
+  .rt-lin>b small{display:block;font-family:var(--font-body);font-size:.72rem;font-weight:400;color:var(--text-muted)}
+  .rt-pista{display:block;position:relative;height:24px}
+  .rt-seg{display:flex;gap:2px;height:100%}
+  .rt-seg i{display:block;height:100%}
+  .rt-seg i:last-child{border-radius:0 4px 4px 0}
+  .rt-pista>u{position:absolute;top:-11px;bottom:-11px;width:0;border-left:1.5px dashed var(--text-muted)}
+  .rt-val,.rt-dif{font-family:var(--font-num);font-size:.92rem;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .rt-val{font-weight:700}
+  .rt-up{color:var(--danger)}.rt-down{color:var(--success-strong)}.rt-eq{color:var(--text-muted)}
+  .rt-cab{min-height:0;padding-bottom:4px;font-size:.78rem;color:var(--text-muted)}
+  .rt-cab>*{text-align:right}.rt-cab>:first-child,.rt-cab>:nth-child(2){text-align:left}
+  .rt-ano{margin:18px 0 14px;padding:16px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border)}
+  .rt-ano-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .rt-ano-top label{font-family:var(--font-num);font-size:1.05rem;font-weight:600;margin:0}
+  .rt-ano-top select{width:auto;min-width:210px}
+  .rt-nota{font-size:.88rem;line-height:1.55;color:var(--text-muted);margin:10px 0 14px}
+  .rt-ano .alert-stat .l{text-transform:none;letter-spacing:0;font-size:.8rem;font-weight:500}
+  .rt-tab{min-width:900px}
+  @media(max-width:640px){
+    .rt-resumo{grid-template-columns:1fr;gap:8px}
+    .rt-resumo>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px;padding:10px 14px}
+    .rt-resumo strong{font-size:1.2rem;grid-row:1/3;grid-column:2}
+    .rt-cab{display:none}
+    .rt-lin{grid-template-columns:1fr auto auto;gap:6px 9px;padding:10px 6px}
+    .rt-lin>b{display:flex;align-items:baseline;gap:8px}
+    .rt-lin .rt-pista{grid-row:2;grid-column:1/-1;height:18px}
+    .rt-pista>u{top:-4px;bottom:-4px}
+    .rt-val,.rt-dif{font-size:.8rem}
+    .rt-lin>b{gap:6px!important}
+    .rt-ano-top select{width:100%}
+    .rt-ano .alert-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #reformaBody .field-row{grid-template-columns:1fr;gap:0}
+    .rt-ano{padding:14px 12px}
+  }
 
   .mista-head{font-size:.72rem;text-transform:uppercase;letter-spacing:.4px;color:var(--text-soft);font-weight:700;margin-bottom:8px}
   .mista-line{display:grid;grid-template-columns:1fr 1.2fr 92px 26px;gap:6px;align-items:end;margin-bottom:7px}
@@ -316,6 +357,8 @@
     .exec-col,.exec-why-item,.alert-stat,.val-item,.exec-top,.tl-step,.mem-soc,.hibrido-box,.rt-bar,table tr,.line{break-inside:avoid}
     .card-title,h5,.rt-anos-h{break-after:avoid}
     .memoria[open] .mem-grid{display:grid}
+    .rt-proj *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .rt-lin{min-height:0;padding:4px 6px;break-inside:avoid}.rt-pista{height:16px}
     .print-only{display:block!important}
     .ident input{border:none!important;background:none!important;padding:1px 0!important;font-weight:700;color:#000;font-size:.9rem}
     .ident input::placeholder{color:transparent}
@@ -720,12 +763,42 @@
       <span class="adv-toggle" id="reformaToggle">mostrar projeção ▾</span>
     </div>
     <div class="adv-body" id="reformaBody">
-      <div class="timeline">
-        <div class="tl-step"><div class="yr">2026</div><div class="d">Ano-teste: CBS 0,9% + IBS 0,1% (compensáveis).</div></div>
-        <div class="tl-step"><div class="yr">2027–28</div><div class="d">CBS cheia substitui PIS/COFINS; IPI a zero (salvo ZFM); IBS ainda em 0,1%.</div></div>
-        <div class="tl-step"><div class="yr">2029–32</div><div class="d">IBS sobe gradualmente; ICMS/ISS reduzem na mesma proporção.</div></div>
-        <div class="tl-step"><div class="yr">2033</div><div class="d">Modelo pleno IBS+CBS; extinção de ICMS, ISS, PIS, COFINS, IPI.</div></div>
+      <div class="rt-simples-aviso" id="rtSimplesAviso" style="display:none"></div>
+      <section class="rt-proj" aria-labelledby="rtProjTit">
+        <div class="rt-proj-top">
+          <h3 id="rtProjTit">Tributos sobre as vendas por mês, ano a ano</h3>
+          <div class="rt-leg" aria-hidden="true">
+            <span><i class="s-pc"></i>PIS, COFINS e IPI</span><span><i class="s-ii"></i>ICMS e ISS</span><span><i class="s-cbs"></i>CBS</span><span><i class="s-ibs"></i>IBS</span>
+          </div>
+        </div>
+        <div class="rt-resumo" id="rtResumo"></div>
+        <div class="rt-linhas" id="rtLinhas"></div>
+        <div class="rt-ano">
+          <div class="rt-ano-top"><label for="cenarioRT">Detalhes do ano</label><select id="cenarioRT" class="calc-trigger" onchange="recalc()">
+            <option value="2026">2026 — ano-teste</option>
+            <option value="2027">2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+            <option value="2031">2031</option>
+            <option value="2032">2032</option>
+            <option value="2033">2033 — modelo pleno</option>
+          </select></div>
+          <p class="rt-nota" id="rtAnoNota"></p>
+      <div class="alert-rows">
+        <div class="alert-stat"><div class="l">Alíquota efetiva da atividade</div><div class="n" id="rtAliq">—</div></div>
+        <div class="alert-stat"><div class="l">IBS/CBS destacado (bruto)</div><div class="n" id="rtBruto">—</div></div>
+        <div class="alert-stat"><div class="l">Crédito sobre insumos</div><div class="n" id="rtCredito">—</div></div>
+        <div class="alert-stat"><div class="l">IBS/CBS líquido (a recolher)</div><div class="n" id="rtLiquido">—</div></div>
+        <div class="alert-stat" id="rtSaldoWrap" style="display:none"><div class="l">Saldo credor acumulado</div><div class="n" id="rtSaldo" style="color:var(--success-strong)">—</div></div>
+        <div class="alert-stat"><div class="l">Custo que sobra na operação (B2C)</div><div class="n" id="rtCustoFinal">—</div></div>
+        <div class="alert-stat"><div class="l">Tributos hoje (PIS, COFINS, ISS/ICMS e IPI)</div><div class="n" id="rtHoje">—</div></div>
       </div>
+        </div>
+        <details class="mem-det"><summary>Ver a tabela completa</summary><div style="overflow-x:auto"><table class="ptab rt-tab" id="rtAnosMem"></table></div></details>
+        <p class="disclaimer" id="rtAnosTxt"></p>
+      </section>
+      <h3 class="rt-h">Premissas da projeção</h3>
       <div class="field-row">
         <div class="field" style="margin-bottom:10px">
           <label>Regime de redução da atividade
@@ -741,59 +814,7 @@
           </select>
           <span class="hint" id="redHint"></span>
         </div>
-        <div class="field" style="margin-bottom:10px">
-          <label>Ano da transição (detalhamento)</label>
-          <select id="cenarioRT" class="calc-trigger" onchange="recalc()">
-            <option value="2026">2026 — ano-teste</option>
-            <option value="2027">2027</option>
-            <option value="2028">2028</option>
-            <option value="2029">2029</option>
-            <option value="2030">2030</option>
-            <option value="2031">2031</option>
-            <option value="2032">2032</option>
-            <option value="2033">2033 — modelo pleno</option>
-          </select>
-          <span class="hint">Os indicadores abaixo refletem o ano escolhido. A tabela mostra todos os anos.</span>
-        </div>
-      </div>
-      <div class="field-row">
-        <div class="field" style="margin-bottom:10px">
-          <label>Alíquota IBS+CBS de referência</label>
-          <div class="input-wrap"><input type="number" id="aliqRef" class="has-suffix calc-trigger" min="0" step="0.5" value="26.5"><span class="suffix">%</span></div>
-          <span class="hint">Estimativa oficial entre 26,5% e 28%.</span>
-        </div>
-        <div class="field" style="margin-bottom:10px">
-          <label>Aluguel e ocupação / mês</label>
-          <div class="input-wrap"><span class="prefix">R$</span><input type="text" inputmode="decimal" id="credAluguel" class="money has-prefix calc-trigger" min="0" step="100" value="0"></div>
-        </div>
-      </div>
-      <div class="field" style="margin-bottom:6px">
-        <label>Despesas que geram crédito de IBS/CBS
-          <span class="tip" data-tip="Não cumulatividade plena (art. 47 LC 214/2025): credita-se o IBS/CBS pago nas aquisições de bens e serviços usados na atividade. NÃO geram crédito: folha de salários e itens de uso/consumo pessoal.">i</span>
-        </label>
-      </div>
-      <div class="field-row">
-        <div class="field" style="margin-bottom:10px">
-          <label>Energia, telecom e software</label>
-          <div class="input-wrap"><span class="prefix">R$</span><input type="text" inputmode="decimal" id="credUtil" class="money has-prefix calc-trigger" min="0" step="100" value="0"></div>
-        </div>
-        <div class="field" style="margin-bottom:10px">
-          <label>Materiais e mercadorias</label>
-          <div class="input-wrap"><span class="prefix">R$</span><input type="text" inputmode="decimal" id="credMat" class="money has-prefix calc-trigger" min="0" step="100" value="0"></div>
-        </div>
-      </div>
-      <div class="field-row">
-        <div class="field" style="margin-bottom:10px">
-          <label>Serviços de terceiros (PJ)</label>
-          <div class="input-wrap"><span class="prefix">R$</span><input type="text" inputmode="decimal" id="credServ" class="money has-prefix calc-trigger" min="0" step="100" value="0"></div>
-        </div>
-        <div class="field" style="margin-bottom:10px">
-          <label>Folha de salários <span style="color:var(--danger);font-weight:700">(não credita)</span></label>
-          <div class="input-wrap"><span class="prefix">R$</span><input type="text" inputmode="decimal" id="credFolha" class="money has-prefix" min="0" step="100" value="0" disabled style="opacity:.6"></div>
-          <span class="hint">Salários não geram crédito — o gargalo dos serviços.</span>
-        </div>
-      </div>
-      <div class="field" style="margin-bottom:14px">
+      <div class="field" style="margin-bottom:10px">
         <label>Perfil do cliente (quem compra)
           <span class="tip" data-tip="Cliente PJ (B2B) credita o IBS/CBS — o tributo é neutro na cadeia. Cliente consumidor final (B2C) não credita — o tributo vira custo e pressiona o preço.">i</span>
         </label>
@@ -806,28 +827,56 @@
           <div class="input-wrap"><input type="number" id="pctB2B" class="has-suffix calc-trigger" min="0" max="100" step="5" value="50"><span class="suffix">% B2B</span></div>
         </div>
       </div>
-      <div class="alert-rows">
-        <div class="alert-stat"><div class="l">Alíquota efetiva da atividade</div><div class="n" id="rtAliq">—</div></div>
-        <div class="alert-stat"><div class="l">IBS/CBS destacado (bruto)</div><div class="n" id="rtBruto">—</div></div>
-        <div class="alert-stat"><div class="l">Crédito sobre insumos</div><div class="n" id="rtCredito">—</div></div>
-        <div class="alert-stat"><div class="l">IBS/CBS líquido (a recolher)</div><div class="n" id="rtLiquido">—</div></div>
-        <div class="alert-stat" id="rtSaldoWrap" style="display:none"><div class="l">Saldo credor acumulado</div><div class="n" id="rtSaldo" style="color:var(--success-strong)">—</div></div>
-        <div class="alert-stat"><div class="l">Custo que sobra na operação (B2C)</div><div class="n" id="rtCustoFinal">—</div></div>
-        <div class="alert-stat"><div class="l">Consumo hoje (PIS+COFINS+ISS/IPI)</div><div class="n" id="rtHoje">—</div></div>
+      </div>
+      <div class="field-row">
+        <div class="field" style="margin-bottom:10px">
+          <label>CBS de referência
+            <span class="tip" data-tip="10,5% é o valor oficial para 2027 (Resolução do Senado nº 61/2026). Em 2027 e 2028 a CBS cobrada fica 0,1 ponto abaixo da referência, porque o IBS já entra com 0,1%. O Senado fixa a alíquota de cada ano: de 2028 em diante, a projeção repete a de 2027.">i</span>
+          </label>
+          <div class="input-wrap"><input type="number" id="aliqCbs" class="has-suffix calc-trigger" min="0" step="0.1" value="10.5"><span class="suffix">%</span></div>
+          <span class="hint">Oficial para 2027. Estimativa para os anos seguintes.</span>
+        </div>
+        <div class="field" style="margin-bottom:10px">
+          <label>IBS de referência
+            <span class="tip" data-tip="Ainda não há alíquota oficial do IBS para 2029 em diante. 18,7% é o parâmetro que o Comitê Gestor usou para estimar receita (Resolução CGIBS nº 14/2026). A estimativa anterior do Ministério da Fazenda era 17,7%.">i</span>
+          </label>
+          <div class="input-wrap"><input type="number" id="aliqIbs" class="has-suffix calc-trigger" min="0" step="0.1" value="18.7"><span class="suffix">%</span></div>
+          <span class="hint">Estimativa do Comitê Gestor. Ainda sem valor oficial.</span>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:6px">
+        <label>Despesas por mês que geram crédito de IBS/CBS
+          <span class="tip" data-tip="Não cumulatividade plena (art. 47 LC 214/2025): credita-se o IBS/CBS pago nas aquisições de bens e serviços usados na atividade. NÃO geram crédito: folha de salários e itens de uso/consumo pessoal.">i</span>
+        </label>
+      </div>
+      <div class="field-row">
+        <div class="field" style="margin-bottom:10px">
+          <label>Aluguel e ocupação</label>
+          <div class="input-wrap"><span class="prefix">R$</span><input type="text" inputmode="decimal" id="credAluguel" class="money has-prefix calc-trigger" min="0" step="100" value="0"></div>
+        </div>
+        <div class="field" style="margin-bottom:10px">
+          <label>Energia, telecom e software</label>
+          <div class="input-wrap"><span class="prefix">R$</span><input type="text" inputmode="decimal" id="credUtil" class="money has-prefix calc-trigger" min="0" step="100" value="0"></div>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field" style="margin-bottom:10px">
+          <label>Materiais e mercadorias</label>
+          <div class="input-wrap"><span class="prefix">R$</span><input type="text" inputmode="decimal" id="credMat" class="money has-prefix calc-trigger" min="0" step="100" value="0"></div>
+        </div>
+        <div class="field" style="margin-bottom:10px">
+          <label>Serviços de terceiros (PJ)</label>
+          <div class="input-wrap"><span class="prefix">R$</span><input type="text" inputmode="decimal" id="credServ" class="money has-prefix calc-trigger" min="0" step="100" value="0"></div>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field" style="margin-bottom:10px">
+          <label>Folha de salários <span style="color:var(--danger);font-weight:700">(não credita)</span></label>
+          <div class="input-wrap"><span class="prefix">R$</span><input type="text" inputmode="decimal" id="credFolha" class="money has-prefix" min="0" step="100" value="0" disabled style="opacity:.6"></div>
+          <span class="hint">Salários não geram crédito — o gargalo dos serviços.</span>
+        </div>
       </div>
       <div class="hibrido-box info" id="hibridoBox"></div>
-
-      <details class="rt-sub" id="rtProjDet">
-        <summary>Projeção ano a ano da transição (2026–2033)</summary>
-        <div class="rt-anos-wrap">
-          <div class="rt-simples-aviso" id="rtSimplesAviso" style="display:none"></div>
-          <div id="rtProjBody">
-            <div style="overflow-x:auto"><table class="ptab rt-anos" id="rtAnos"></table></div>
-            <details class="mem-det"><summary>Memória CBS × IBS por ano</summary><div style="overflow-x:auto"><table class="ptab" id="rtAnosMem"></table></div></details>
-          </div>
-          <p class="disclaimer" id="rtAnosTxt"></p>
-        </div>
-      </details>
 
       <details class="rt-sub" id="rtSplitDet">
         <summary>Impacto no caixa — split payment</summary>
@@ -952,8 +1001,11 @@ const FATOR_R_LIMITE = 0.28;
 /* Sublimite de ICMS/ISS no Simples (LC 123/2006, arts. 13-A e 19) */
 const SUBLIMITE_SN = 3600000;
 
-/* Reforma — decomposição da alíquota de referência (LC 214/2025, art. 125) */
-const REFORMA = { cbsRef:8.8, ibsRef:17.7, refTotal:26.5 };
+/* Reforma — alíquotas de IBS/CBS. As de referência ficam nos campos aliqCbs e aliqIbs:
+   CBS 10,5% = oficial para 2027 (Resolução do Senado nº 61/2026); o Senado fixa a de cada ano.
+   IBS 18,7% = parâmetro de estimativa do Comitê Gestor (Resolução CGIBS nº 14/2026), sem valor oficial.
+   Em 2027–2028 o IBS é cobrado a 0,1% e a CBS fica 0,1 ponto abaixo da referência (LC 214/2025, arts. 344 e 347). */
+const REFORMA = { ibsTeste:0.001 };
 
 const fmtBRL=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
 const fmtPct=v=>new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v)+'%';
@@ -1402,79 +1454,86 @@ function validar(R,ctx){
 }
 
 /* ======================= PROJEÇÃO REFORMA — ANO A ANO ======================= */
-/* Cronograma oficial (EC 132/2023, LC 214/2025, Receita Federal):
-   2026 teste (compensável); 2027 CBS cheia, PIS/COFINS e IPI extintos;
-   IBS 10/20/30/40% em 2029–2032 com ICMS/ISS em 90/80/70/60%; 2033 pleno. */
+/* Cronograma (EC 132/2023 e LC 214/2025):
+   2026 teste (compensável); 2027 CBS substitui PIS/COFINS e o IPI vai a zero, com exceções;
+   IBS 10/20/30/40% em 2029–2032 com ICMS/ISS em 90/80/70/60%; 2033 pleno.
+   teste:1 = anos com IBS a 0,1% e CBS 0,1 ponto abaixo da referência. */
 const TRANSICAO=[
-  {ano:2026, cbs:0, ibs:0,    pc:1, ii:1,   ipi:1, nota:'Ano-teste — CBS 0,9% + IBS 0,1%, compensáveis (impacto ~zero)'},
-  {ano:2027, cbs:1, ibs:0,    pc:0, ii:1,   ipi:0, nota:'CBS cheia substitui PIS/COFINS; IPI a zero (salvo ZFM)'},
-  {ano:2028, cbs:1, ibs:0,    pc:0, ii:1,   ipi:0, nota:'CBS plena; ICMS/ISS ainda integrais'},
-  {ano:2029, cbs:1, ibs:0.10, pc:0, ii:0.90,ipi:0, nota:'IBS a 10%; ICMS/ISS reduzidos a 90%'},
-  {ano:2030, cbs:1, ibs:0.20, pc:0, ii:0.80,ipi:0, nota:'IBS a 20%; ICMS/ISS a 80%'},
-  {ano:2031, cbs:1, ibs:0.30, pc:0, ii:0.70,ipi:0, nota:'IBS a 30%; ICMS/ISS a 70%'},
-  {ano:2032, cbs:1, ibs:0.40, pc:0, ii:0.60,ipi:0, nota:'IBS a 40%; ICMS/ISS a 60%'},
-  {ano:2033, cbs:1, ibs:1.00, pc:0, ii:0,   ipi:0, nota:'Modelo pleno IBS+CBS; ICMS, ISS e IPI extintos'}
+  {ano:2026, cbs:0, ibs:0,    teste:0, pc:1, ii:1,   ipi:1, sit:'Teste', nota:'Ano de teste: CBS de 0,9% e IBS de 0,1% aparecem na nota, mas são compensados. Na prática, a empresa paga o mesmo de hoje.'},
+  {ano:2027, cbs:1, ibs:0,    teste:1, pc:0, ii:1,   ipi:0, sit:'Oficial', nota:'A CBS entra no lugar do PIS e da COFINS, e o IBS começa a ser cobrado a 0,1%. O IPI vai a zero, com exceções: produtos fabricados com incentivo na Zona Franca de Manaus e, até o Imposto Seletivo começar, os que ele vai alcançar. ICMS e ISS continuam iguais.'},
+  {ano:2028, cbs:1, ibs:0,    teste:1, pc:0, ii:1,   ipi:0, sit:'Estimativa', nota:'Mesmas regras de 2027. A alíquota da CBS deste ano ainda será fixada pelo Senado.'},
+  {ano:2029, cbs:1, ibs:0.10, teste:0, pc:0, ii:0.90,ipi:0, sit:'Estimativa', nota:'O IBS começa a subir: cerca de 10% da alíquota cheia. ICMS e ISS caem para 90%.'},
+  {ano:2030, cbs:1, ibs:0.20, teste:0, pc:0, ii:0.80,ipi:0, sit:'Estimativa', nota:'IBS em cerca de 20% da alíquota cheia. ICMS e ISS em 80%.'},
+  {ano:2031, cbs:1, ibs:0.30, teste:0, pc:0, ii:0.70,ipi:0, sit:'Estimativa', nota:'IBS em cerca de 30% da alíquota cheia. ICMS e ISS em 70%.'},
+  {ano:2032, cbs:1, ibs:0.40, teste:0, pc:0, ii:0.60,ipi:0, sit:'Estimativa', nota:'Último ano de ICMS e ISS, em 60%. IBS em cerca de 40% da alíquota cheia.'},
+  {ano:2033, cbs:1, ibs:1.00, teste:0, pc:0, ii:0,   ipi:0, sit:'Estimativa', nota:'Modelo completo: ICMS e ISS deixam de existir e o IBS passa a ser cobrado por inteiro.'}
 ];
-function projetarTransicao(R,ctx,fat,aliqRef,red,insumos){
-  const tab=document.getElementById('rtAnos'); if(!tab) return;
+/* Alíquotas cheias (antes da redução do setor) de um ano da transição */
+function aliquotasAno(T){
+  const ref={cbs:getVal('aliqCbs')/100, ibs:getVal('aliqIbs')/100};
+  if(T.teste) return {cbs:Math.max(0,ref.cbs-REFORMA.ibsTeste), ibs:REFORMA.ibsTeste};
+  return {cbs:ref.cbs*T.cbs, ibs:ref.ibs*T.ibs};
+}
+function projetarTransicao(R,ctx,fat,anoSel,red,insumos){
+  const tab=document.getElementById('rtLinhas'); if(!tab) return;
   /* Escopo: a projeção usa a base do regime regular (LP). Para optante do Simples, avisar. */
   const simplesSit=(document.getElementById('simplesSit')||{}).value||'verificar';
   const ehSimples = simplesSit==='elegivel' || (simplesSit!=='vedada' && R.lucroSN>=R.lucroLP);
-  const aviso=document.getElementById('rtSimplesAviso'), body=document.getElementById('rtProjBody');
+  const aviso=document.getElementById('rtSimplesAviso');
   if(ehSimples){
-    if(aviso){ aviso.style.display='block'; aviso.innerHTML=`<b>Cenário de referência (regime regular).</b> O cliente é (ou seria) optante do <b>Simples Nacional</b>, em que PIS, COFINS, ICMS, ISS e IPI já estão embutidos no DAS — não são pagos em separado. Esta projeção usa a base do Lucro Presumido apenas como referência; ela <b>não retrata a carga do Simples</b>. A transição específica do Simples (manter o IBS/CBS no DAS × destacar por fora no regime híbrido, sobretudo para vendas B2B) ainda depende de regulamentação. Veja a nota do Simples Híbrido acima.`; }
-    if(body) body.classList.add('rt-dim');
+    if(aviso){ aviso.style.display='block'; aviso.innerHTML=`<b>Esta projeção vale para o Lucro Presumido.</b> A empresa é, ou pode ser, do <b>Simples Nacional</b>, em que esses tributos já estão dentro do DAS. Use os valores como comparação e veja abaixo a recomendação sobre o Simples Híbrido.`; }
   } else {
     if(aviso) aviso.style.display='none';
-    if(body) body.classList.remove('rt-dim');
   }
-  if(fat<=0){ tab.innerHTML=''; document.getElementById('rtAnosTxt').textContent='Preencha o faturamento para projetar a transição.'; return; }
-  const cbsRate=aliqRef*(REFORMA.cbsRef/REFORMA.refTotal), ibsRate=aliqRef*(REFORMA.ibsRef/REFORMA.refTotal);   // decomposição da referência
+  document.getElementById('rtAnoNota').textContent=TRANSICAO.find(t=>t.ano===anoSel).nota;
+  if(fat<=0){
+    tab.innerHTML=''; document.getElementById('rtResumo').innerHTML=''; document.getElementById('rtAnosMem').innerHTML='';
+    document.getElementById('rtAnosTxt').textContent='Preencha o faturamento para ver a projeção.'; return;
+  }
   const hoje=R.pisCofins+R.consumo+R.ipi;
   const linhas=TRANSICAO.map(T=>{
-    const cbsEf=T.cbs*cbsRate*(1-red.r), ibsEf=T.ibs*ibsRate*(1-red.r);
+    const A=aliquotasAno(T), cbsEf=A.cbs*(1-red.r), ibsEf=A.ibs*(1-red.r);
     const novoRate=cbsEf+ibsEf;
     const cbsDeb=fat*cbsEf, ibsDeb=fat*ibsEf, debito=cbsDeb+ibsDeb;
-    const creditoBruto=insumos*(T.cbs*cbsRate + T.ibs*ibsRate);
+    const creditoBruto=insumos*(A.cbs+A.ibs);
     const credito=Math.min(debito,creditoBruto);
     const novoLiq=Math.max(0,debito-creditoBruto);
     const saldoCredor=Math.max(0,creditoBruto-debito);
     const legPC=R.pisCofins*T.pc, legII=R.consumo*T.ii, legIPI=R.ipi*T.ipi;
     const legado=legPC+legII+legIPI;
-    return {ano:T.ano, rate:novoRate, cbsEf, ibsEf, cbsDeb, ibsDeb, credito, saldoCredor, novoLiq, legado, legPC, legII, legIPI, pc:T.pc, ii:T.ii, ipi:T.ipi, total:novoLiq+legado, nota:T.nota};
+    return {ano:T.ano, rate:novoRate, cbsEf, ibsEf, cbsDeb, ibsDeb, credito, saldoCredor, novoLiq, legado, legPC, legII, legIPI, total:novoLiq+legado, sit:T.sit};
   });
   const maxTot=Math.max(hoje,...linhas.map(l=>l.total),1);
-  let html=`<tr><th>Ano</th><th>IBS/CBS efetivo</th><th>IBS/CBS a recolher</th><th>Tributos legados</th><th>Carga total · consumo</th><th>vs. hoje</th></tr>`;
-  html+=`<tr class="rt-hoje"><td>Hoje</td><td>—</td><td>—</td><td>${fmtBRL.format(hoje)}</td><td><div class="rt-bar"><span style="width:${(hoje/maxTot*100).toFixed(1)}%"></span><em>${fmtBRL.format(hoje)}</em></div></td><td>—</td></tr>`;
+  const L=(v,max)=>(v/max*100).toFixed(2)+'%';
+  const dif=v=>Math.abs(v)<1?'<span class="rt-dif rt-eq">igual a hoje</span>':`<span class="rt-dif ${v>0?'rt-up':'rt-down'}">${v>0?'+':'−'} ${fmtBRL.format(Math.abs(v))}</span>`;
+  const barra=p=>`<span class="rt-pista"><span class="rt-seg">${p.filter(x=>x[1]>0.5).map(x=>`<i class="${x[0]}" style="width:${L(x[1],maxTot)}"></i>`).join("")}</span><u style="left:${L(hoje,maxTot)}"></u></span>`;
+  let html=`<div class="rt-lin rt-cab" aria-hidden="true"><span>Ano</span><span>A linha tracejada marca o valor de hoje</span><span>Por mês</span><span>Diferença</span></div>`;
   linhas.forEach(l=>{
-    const delta=l.total-hoje;
-    const tip=`${l.ano} — CBS ${fmtPct(l.cbsEf*100)} = ${fmtBRL.format(l.cbsDeb)} · IBS ${fmtPct(l.ibsEf*100)} = ${fmtBRL.format(l.ibsDeb)}${l.credito>0?` · crédito −${fmtBRL.format(l.credito)}`:''}`;
-    const sPC = l.pc===0 ? ' (extinto em 2027)' : '';
-    const sII = l.ii===0 ? ' (extinto em 2033)' : (l.ii<1 ? ` (${Math.round(l.ii*100)}% do atual)` : '');
-    const sIPI = l.ipi===0 ? ' (zero desde 2027)' : '';
-    const legTip = `Composição em ${l.ano} — PIS/COFINS: ${fmtBRL.format(l.legPC)}${sPC} · ICMS/ISS: ${fmtBRL.format(l.legII)}${sII} · IPI: ${fmtBRL.format(l.legIPI)}${sIPI}`;
-    html+=`<tr title="${tip}">
-      <td><b>${l.ano}</b></td>
-      <td>${l.rate>0?fmtPct(l.rate*100):'—'}</td>
-      <td>${l.novoLiq>0?fmtBRL.format(l.novoLiq):'—'}</td>
-      <td class="leg-cell" title="${legTip}">${l.legado>0?fmtBRL.format(l.legado):'—'}</td>
-      <td><div class="rt-bar"><span style="width:${(l.total/maxTot*100).toFixed(1)}%"></span><em>${fmtBRL.format(l.total)}</em></div></td>
-      <td class="rt-delta">${Math.abs(delta)<1?'<span class="rt-eq">—</span>':`<span class="${delta>0?'rt-up':'rt-down'}">${delta>0?'+':'−'}${fmtBRL.format(Math.abs(delta))}</span>`}</td>
-    </tr>`;
+    /* o crédito das compras abate CBS e IBS na mesma proporção */
+    const k=(l.cbsDeb+l.ibsDeb)>0?l.novoLiq/(l.cbsDeb+l.ibsDeb):0;
+    const partes=[['s-pc',l.legPC+l.legIPI,'PIS, COFINS e IPI'],['s-ii',l.legII,'ICMS e ISS'],['s-cbs',l.cbsDeb*k,'CBS'],['s-ibs',l.ibsDeb*k,'IBS']];
+    const desc=partes.filter(p=>p[1]>0.5).map(p=>`${p[2]}: ${fmtBRL.format(p[1])}`).join('\n');
+    html+=`<button type="button" class="rt-lin" data-ano="${l.ano}" aria-pressed="${l.ano===anoSel}" title="${desc}" aria-label="${l.ano}: ${fmtBRL.format(l.total)} por mês. ${desc.replace(/\n/g,', ')}"><b>${l.ano}<small>${l.sit}</small></b>${barra(partes)}<span class="rt-val">${fmtBRL.format(l.total)}</span>${dif(l.total-hoje)}</button>`;
   });
+  const foco=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.ano:null;
   tab.innerHTML=html;
-  /* memória detalhada CBS × IBS */
-  let mem=`<tr><th>Ano</th><th>CBS efetiva</th><th>CBS R$</th><th>IBS efetivo</th><th>IBS R$</th><th>(−) Crédito</th><th>= Líquido</th></tr>`;
+  if(foco){ const b=tab.querySelector(`[data-ano="${foco}"]`); if(b) b.focus({preventScroll:true}); }
+  const de=a=>linhas.find(l=>l.ano===a);
+  document.getElementById('rtResumo').innerHTML=
+    `<div><span>Hoje</span><strong>${fmtBRL.format(hoje)}</strong><span>por mês</span></div>`+
+    [2027,2033].map(a=>`<div><span>${a===2027?'Em 2027, com a CBS':'Em 2033, modelo completo'}</span><strong>${fmtBRL.format(de(a).total)}</strong>${dif(de(a).total-hoje)}</div>`).join('');
+  /* tabela completa: a mesma informação das barras, com alíquotas e crédito */
+  let mem=`<tr><th>Ano</th><th>PIS, COFINS e IPI</th><th>ICMS e ISS</th><th>CBS</th><th>IBS</th><th>Crédito</th><th>Total por mês</th><th>Diferença</th></tr>
+    <tr><td>Hoje</td><td>${fmtBRL.format(R.pisCofins+R.ipi)}</td><td>${fmtBRL.format(R.consumo)}</td><td>—</td><td>—</td><td>—</td><td>${fmtBRL.format(hoje)}</td><td>—</td></tr>`;
+  const cel=(ef,v)=>v>0?`${fmtBRL.format(v)} (${fmtPct(ef*100)})`:'—';
   linhas.forEach(l=>{
-    const liqCel = l.saldoCredor>0.5 ? `0 · <span style="color:var(--success-strong)">saldo credor ${fmtBRL.format(l.saldoCredor)}</span>` : fmtBRL.format(l.novoLiq);
-    mem+=`<tr><td><b>${l.ano}</b></td>
-      <td>${l.cbsEf>0?fmtPct(l.cbsEf*100):'—'}</td><td>${l.cbsDeb>0?fmtBRL.format(l.cbsDeb):'—'}</td>
-      <td>${l.ibsEf>0?fmtPct(l.ibsEf*100):'—'}</td><td>${l.ibsDeb>0?fmtBRL.format(l.ibsDeb):'—'}</td>
-      <td>${l.credito>0?'−'+fmtBRL.format(l.credito):'—'}</td><td>${liqCel}</td></tr>`;
+    mem+=`<tr><td><b>${l.ano}</b></td><td>${l.legPC+l.legIPI>0?fmtBRL.format(l.legPC+l.legIPI):'—'}</td><td>${l.legII>0?fmtBRL.format(l.legII):'—'}</td>
+      <td>${cel(l.cbsEf,l.cbsDeb)}</td><td>${cel(l.ibsEf,l.ibsDeb)}</td>
+      <td>${l.credito>0?'−'+fmtBRL.format(l.credito):'—'}${l.saldoCredor>0.5?`<br>sobra ${fmtBRL.format(l.saldoCredor)}`:''}</td>
+      <td><b>${fmtBRL.format(l.total)}</b></td><td>${dif(l.total-hoje)}</td></tr>`;
   });
   document.getElementById('rtAnosMem').innerHTML=mem;
-  const l33=linhas[linhas.length-1], d33=l33.total-hoje;
-  document.getElementById('rtAnosTxt').innerHTML=`Carga sobre consumo a cada ano, somando os tributos legados que ainda vigoram com o IBS/CBS já devido. <b>Os legados saem em dois momentos:</b> PIS, COFINS e IPI são extintos já em <b>2027</b> (a CBS assume), e apenas ICMS e ISS seguem caindo gradualmente até zerarem em <b>2033</b> — por isso, numa atividade de serviço (legado quase todo PIS/COFINS), a coluna despenca em 2027. Passe o mouse sobre cada valor de legado para ver a composição. No modelo pleno (2033), a carga projetada é de <b>${fmtBRL.format(l33.total)}/mês</b> — ${d33>=0?'aumento':'redução'} de <b>${fmtBRL.format(Math.abs(d33))}/mês</b> frente ao consumo de hoje. Projeção sobre a base de Lucro Presumido/regime regular; para optante do Simples, veja a observação do Simples Híbrido acima. Alíquotas de referência ainda sujeitas a revisão anual.`;
+  document.getElementById('rtAnosTxt').innerHTML=`Alíquotas usadas: CBS de ${fmtPct(getVal('aliqCbs'))} e IBS de ${fmtPct(getVal('aliqIbs'))}${red.r>0?', com a redução de '+red.label:', sem redução'}. Só as alíquotas de 2026 e 2027 são oficiais. As demais serão fixadas a cada ano e podem mudar o resultado. A projeção mantém o faturamento de hoje e aplica IBS e CBS sobre ele inteiro.`;
 }
 
 /* ======================= SUMÁRIO EXECUTIVO ======================= */
@@ -1865,11 +1924,9 @@ function recalc(){
     document.getElementById('irpfPFTxt').innerHTML=`Apuração anual consolidando pró-labore + outros rendimentos, com a melhor dedução (legais × simplificado de ${fmtBRL.format(A.simplAnual)})${A.redutor?' e o redutor da Lei 15.270':''}. O <b>antecipado</b> soma o IRRF retido na fonte sobre o pró-labore e o carnê-leão dos aluguéis. O <b>saldo</b> é o que se acerta na declaração: <span style="color:var(--success-strong);font-weight:600">restituir</span> quando reteve-se mais do que o devido (comum quando a fonte usa deduções legais e o ajuste opta pelo simplificado), ou <span style="color:var(--danger);font-weight:600">a pagar</span> no caso oposto. Estimativa de planejamento — a restituição real depende das deduções comprovadas na DAA.`;
   } else pPF.style.display='none';
   const red=REDUCOES[document.getElementById('redIBS').value];
-  const aliqRef=getVal('aliqRef')/100;
   const anoSel=parseInt(document.getElementById('cenarioRT').value);
   const Tsel=TRANSICAO.find(t=>t.ano===anoSel)||TRANSICAO[TRANSICAO.length-1];
-  const cbsRef=aliqRef*(REFORMA.cbsRef/REFORMA.refTotal), ibsRef=aliqRef*(REFORMA.ibsRef/REFORMA.refTotal);
-  const baseRate=Tsel.cbs*cbsRef + Tsel.ibs*ibsRef;    // alíquota cheia do ano escolhido
+  const aAno=aliquotasAno(Tsel), baseRate=aAno.cbs+aAno.ibs;    // alíquota cheia do ano escolhido
   const aliqEf=baseRate*(1-red.r);                     // efetiva (após redução do setor)
   const insumos=getVal('credAluguel')+getVal('credUtil')+getVal('credMat')+getVal('credServ');
   const cf=document.getElementById('credFolha'); if(cf) cf.value=fmtNum.format(Math.round(ctx.folha));
@@ -1921,7 +1978,7 @@ function recalc(){
   }
   splN+=' <b>Estimativa de planejamento:</b> o mecanismo final do split (separação na alíquota cheia × líquida, prazos de devolução, regras por meio de pagamento) ainda depende de regulamentação.';
   document.getElementById('splTxt').innerHTML=splN;
-  projetarTransicao(R,ctx,fat,aliqRef,red,insumos);
+  projetarTransicao(R,ctx,fat,anoSel,red,insumos);
 
   /* Recomendação: Simples Híbrido */
   const debitoB2B=debito*b2bShare;
@@ -1944,7 +2001,7 @@ function recalc(){
     hTxt=`Com <b>${fmtPct(b2bShare*100)} de vendas B2B</b> e o Simples como regime vencedor, vale simular o híbrido. No DAS padrão seus clientes PJ recuperam só a fração de IBS/CBS embutida na guia; no híbrido você destaca a alíquota cheia (<b>${fmtBRL.format(debito)}/mês</b>) e eles creditam tudo — são ~<b>${fmtBRL.format(debitoB2B)}/mês</b> (${fmtBRL.format(debitoB2B*12)}/ano) de crédito que viram diferencial de preço ou margem na negociação. Contrapese: no híbrido a empresa recolhe IBS/CBS pela alíquota cheia (regime regular, podendo pagar mais que a parcela embutida no DAS, embora passe a creditar seus insumos) e assume as obrigações acessórias do regime regular.`;
   }
   hb.className='hibrido-box '+hCls;
-  hb.innerHTML=`<h5>${hTit}</h5><div>${hTxt}</div><div class="dl">Disponível a partir de 2027; a opção é <b>semestral</b> e deve ser formalizada já em <b>setembro/2026</b> (vigência jan–jun/2027), com nova janela em março/2027. Decisão cliente a cliente — o ganho B2B precisa superar o custo de conformidade do regime regular.</div>`;
+  hb.innerHTML=`<h5>${hTit}</h5><div>${hTxt}</div><div class="dl">A opção é <b>semestral</b>. O prazo para janeiro a junho de 2027 terminou em 30/10/2026 (Resolução CGSN nº 194/2026). A próxima janela é em <b>março/2027</b>, com efeito a partir de julho. Decisão cliente a cliente — o ganho B2B precisa superar o custo de conformidade do regime regular.</div>`;
 
   /* Rodapé de parâmetros */
   document.getElementById('footParams').innerHTML=`<b>Parâmetros ${anoAtual}:</b> salário mínimo ${fmtBRL.format(A.salMin)} · teto INSS ${fmtBRL.format(A.tetoInss)} · desconto simplificado ${fmtBRL.format(A.descSimpl)} · dependente ${fmtBRL.format(A.depDed)} · IRRF: ${A.fonteIrrf}.<br>Ferramenta de planejamento. Não substitui a apuração formal nem a análise individual de enquadramento e obrigações acessórias.`;
@@ -2004,6 +2061,10 @@ function otimizar(R,ctx,fat){
 /* ======================= EVENTOS ======================= */
 document.getElementById('perfil').addEventListener('change',aplicarPerfil);
 document.getElementById('advToggle').addEventListener('click',()=>document.getElementById('advBody').classList.toggle('open'));
+document.getElementById('rtLinhas').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-ano]'); if(!b) return;
+  document.getElementById('cenarioRT').value=b.dataset.ano; recalc();
+});
 document.getElementById('reformaToggle').addEventListener('click',function(){const b=document.getElementById('reformaBody');b.classList.toggle('open');this.textContent=b.classList.contains('open')?'ocultar projeção ▴':'mostrar projeção ▾';});
 document.getElementById('themeBtn').addEventListener('click',function(){const r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);document.getElementById('themeLabel').textContent=n==='dark'?'Claro':'Escuro';recalc();});
 function atualizarDocSub(){
@@ -2074,7 +2135,7 @@ document.querySelectorAll('.calc-trigger').forEach(el=>el.addEventListener('inpu
 document.getElementById('addMistaBtn').addEventListener('click',addMista);
 window.addEventListener('DOMContentLoaded',()=>{
   const anoHoje=new Date().getFullYear();
-  const anoTrans=Math.min(2033,Math.max(2026,anoHoje));   // limita à faixa da transição
+  const anoTrans=Math.min(2033,Math.max(2027,anoHoje));   // 2026 é teste, sem efeito no valor pago
   const selRT=document.getElementById('cenarioRT');
   if(selRT && [...selRT.options].some(o=>o.value===String(anoTrans))) selRT.value=String(anoTrans);
   renderSocios(); renderMista(); aplicarPerfil();
